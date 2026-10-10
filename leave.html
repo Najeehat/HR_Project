@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leave Management</title>
+<link rel="stylesheet" href="leave.css">
+</head>
+<body>
+<aside>
+  <div class="menu">☰</div>
+  <a>Dashboard</a><a>Employee</a><a>Payroll</a><a class="on">Leave</a><a>Message</a>
+</aside>
+<main>
+  <div class="top"><span>🔍 Search</span><span>This Month ⌄</span><span>🔔</span><span>Ada ⌄</span></div>
+
+  <section id="list">
+    <h1>Leave Management</h1>
+    <button class="pill">Requests</button>
+    <div id="rows"></div>
+  </section>
+
+  <section id="detail" hidden>
+    <button class="back" id="backBtn" aria-label="Back">←</button>
+    <button class="pill o" id="overviewBtn">Overview</button>
+    <h2 id="ttl"></h2>
+    <div class="cards" id="cards"></div>
+    <h2>Leave Request History</h2>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Leave Type</th><th>From &amp; To</th><th>No of Days</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="hist"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script src="leave.js"></script>
+</body>
+</html>
