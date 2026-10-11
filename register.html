@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Register </title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/register.css">
+</head>
+<body data-page="register">
+
+<main class="rpage">
+  <h1 class="rtitle">Register</h1>
+
+  <div class="rgrid">
+    <form class="rcard" id="registerForm" novalidate>
+      <div class="rf">
+        <label for="r-name">Full name</label>
+        <div class="rbox"><input id="r-name" type="text" autocomplete="name" placeholder="e.g John addo"></div>
+      </div>
+      <div class="rf">
+        <label for="r-email">Email address</label>
+        <div class="rbox"><input id="r-email" type="email" autocomplete="email" placeholder="e.g johnad543673@gmail.com"></div>
+      </div>
+      <div class="rf">
+        <label for="r-pass">Password</label>
+        <div class="rbox"><input id="r-pass" type="password" autocomplete="new-password" placeholder="e.g 123400">
+          <button type="button" class="eye" aria-label="Show password"><svg><use href="#i-eyeoff"/></svg></button></div>
+      </div>
+      <div class="rf">
+        <label for="r-pass2">Confirm Password</label>
+        <div class="rbox"><input id="r-pass2" type="password" autocomplete="new-password" placeholder="******">
+          <button type="button" class="eye" aria-label="Show password"><svg><use href="#i-eyeoff"/></svg></button></div>
+      </div>
+      <p id="rerr" class="err" role="alert"></p>
+      <button type="submit" class="signup">Sign Up</button>
+      <p class="ralt">Already have an account? <a href="index.html">Sign in</a></p>
+    </form>
+
+    <div class="rart">
+      <!-- PICTURE: when the product manager sends the image, save it in the images folder and put it here:
+           <img src="images/register.png" alt=""> -->
+      <p class="tag">Better HR,<br>Happier team.</p>
+    </div>
+  </div>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/register.js"></script>
+</body>
+</html>
