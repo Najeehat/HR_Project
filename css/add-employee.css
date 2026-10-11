@@ -1,0 +1,310 @@
+
+/* Add Employee Page */
+
+.ahead {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.ahead h1 {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.bk {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+/* Employee Form Card */
+
+.acard {
+    background: #f7f8fa;
+    border-radius: 18px;
+    padding: 28px 32px;
+    box-shadow: 0 1px 3px rgba(40, 30, 100, 0.08);
+}
+
+/* Employee Photo */
+
+.photo-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 22px;
+    margin-bottom: 24px;
+}
+
+.photo {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    border: 1px solid #444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #222;
+}
+
+.photo svg {
+    width: 62px;
+    height: 62px;
+    stroke-width: 1.5;
+}
+
+.photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Upload Photo Button */
+
+.upl {
+    height: 30px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 6px;
+    background: #a69fd9;
+    color: #1b1540;
+    font-size: 12px;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(60, 40, 140, 0.3);
+}
+
+.upl:hover {
+    filter: brightness(0.95);
+}
+
+.photo-note {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* Employee Information Fields */
+
+.afgrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 48px;
+}
+
+.af {
+    min-width: 0;
+}
+
+.af label {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.af input,
+.af select {
+    width: 100%;
+    height: 46px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--tile);
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.af input::placeholder {
+    color: #5a5775;
+    opacity: 1;
+}
+
+.af input:focus-visible,
+.af select:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
+/* Dropdown Fields */
+
+.af select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 18px;
+    padding-right: 46px;
+}
+
+.af select.empty {
+    color: #5a5775;
+}
+
+.af option {
+    color: var(--ink);
+}
+
+.af input[readonly] {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.af .hint {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* Error Message */
+
+.ferr {
+    color: var(--err);
+    font-size: 14px;
+    margin-top: 16px;
+    min-height: 1em;
+}
+
+/* Save Employee Button */
+
+.actions-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 22px;
+}
+
+.save {
+    min-width: 150px;
+    height: 44px;
+    border: none;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.save:hover {
+    filter: brightness(1.1);
+}
+
+.save:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* Responsive Design */
+
+@media (max-width: 700px) {
+    .ahead h1 {
+        font-size: 24px;
+    }
+
+    .acard {
+        padding: 20px 16px;
+        border-radius: 14px;
+    }
+
+    .afgrid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .photo-row {
+        gap: 14px;
+    }
+
+    .save {
+        width: 100%;
+    }
+}
+
+/* Temporary Password Dialog */
+
+.dlg {
+    border: none;
+    border-radius: 16px;
+    padding: 24px;
+    max-width: min(440px, 92vw);
+    box-shadow: 0 20px 60px rgba(20, 10, 60, 0.35);
+    color: var(--ink);
+}
+
+.dlg::backdrop {
+    background: rgba(20, 10, 60, 0.45);
+}
+
+.dlg h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.dlg p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* Password Display */
+
+.pw-box {
+    margin: 14px 0 4px;
+}
+
+.pw-box code {
+    display: block;
+    padding: 14px 16px;
+    border-radius: 8px;
+    background: #ece9f7;
+    color: var(--ink);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-align: center;
+    user-select: all;
+}
+
+.pw-problem {
+    color: var(--err);
+    margin-top: 10px;
+}
+
+/* Dialog Buttons */
+
+.dlg-btns {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.dlg-btns button {
+    height: 40px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.dlg-cancel {
+    background: #ece9f7;
+    color: #1e1b3a;
+}
+
+.dlg-ok {
+    background: var(--accent);
+    color: #fff;
+}
