@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Employee</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/employees.css">
+</head>
+<body data-page="employees">
+
+<main id="main" tabindex="-1">
+  <div class="head"><h1>Employee</h1></div>
+
+  <div class="etools">
+    <label class="esearch"><svg><use href="#i-search"/></svg><input id="empSearch" type="search" placeholder="Search Employee" aria-label="Search employee"><svg><use href="#i-filter"/></svg></label>
+    <a class="add" href="add-employee.html"><span aria-hidden="true">+</span> Add Employee</a>
+    <a class="add alt" href="employee-edit-list.html">Edit Profile</a>
+  </div>
+
+  <table class="etable" id="empTable">
+    <thead>
+      <tr><th scope="col">Name</th><th scope="col">Job Title</th><th scope="col">Department</th><th scope="col">Status</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <p class="soon" id="empMsg" role="status">Loading employees…</p>
+  <p class="soon" id="empNone" hidden>No employees match your search.</p>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/employees.js"></script>
+</body>
+</html>
