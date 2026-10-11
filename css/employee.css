@@ -1,0 +1,232 @@
+
+/* Employees Page */
+
+/* Page Heading */
+
+.head {
+    margin-bottom: 0;
+}
+
+/* Employee Tools */
+
+.etools {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin: 28px 0 44px;
+    flex-wrap: wrap;
+}
+
+/* Employee Search Bar */
+
+.esearch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    width: min(380px, 100%);
+    padding: 0 16px;
+    border-radius: 10px;
+    background: var(--pill);
+    box-shadow: 0 1px 4px rgba(60, 40, 140, 0.12);
+    color: var(--accent);
+}
+
+.esearch input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: none;
+    outline: none;
+    font-size: 13px;
+    color: var(--ink);
+}
+
+.esearch input::placeholder {
+    color: #a9a3d3;
+    opacity: 1;
+}
+
+.esearch input::-webkit-search-cancel-button {
+    display: none;
+}
+
+.esearch:focus-within {
+    outline: 3px solid var(--focus);
+}
+
+/* Add Employee Button */
+
+.add {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 24px;
+    border: none;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.add:hover {
+    filter: brightness(1.1);
+}
+
+.add.alt {
+    background: #6f62c3;
+}
+
+/* Employee Table */
+
+.etable {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+/* Table Headings */
+
+.etable th {
+    font-size: 18px;
+    font-weight: 400;
+    text-align: center;
+    padding: 0 8px 20px;
+}
+
+/* Table Information */
+
+.etable td {
+    padding: 18px 8px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Employee Name Column */
+
+.etable th:nth-child(1),
+.etable td.c-name {
+    text-align: left;
+}
+
+.etable th:nth-child(1) {
+    padding-left: clamp(16px, 6vw, 60px);
+}
+
+.c-name a {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    text-decoration: none;
+}
+
+.c-name a:hover span:last-child {
+    text-decoration: underline;
+}
+
+/* Employee Status */
+
+.status {
+    font-weight: 500;
+    color: #12b76a;
+}
+
+.status.inactive {
+    color: #d93a49;
+}
+
+.status.pending {
+    color: #d9930d;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 700px) {
+    .etools {
+        margin: 20px 0 24px;
+        gap: 12px;
+    }
+
+    .esearch {
+        width: 100%;
+    }
+
+    .add {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Employee Table */
+
+    .etable,
+    .etable tbody {
+        display: block;
+    }
+
+    .etable thead {
+        display: none;
+    }
+
+    .etable tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 2px 12px;
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(94, 78, 181, 0.25);
+    }
+
+    .etable td {
+        padding: 0;
+        text-align: left;
+    }
+
+    /* Employee Name */
+
+    .etable td.c-name {
+        grid-column: 1;
+        font-size: 15px;
+        font-weight: 500;
+    }
+
+    .c-name a {
+        gap: 12px;
+    }
+
+    /* Employee Avatar */
+
+    .av {
+        width: 36px;
+        height: 36px;
+        font-size: 12px;
+    }
+
+    /* Employee Status */
+
+    .etable td.c-st {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: center;
+    }
+
+    /* Employee Job */
+
+    .etable td.c-job {
+        grid-column: 1;
+        padding-left: 48px;
+        font-size: 13px;
+        color: var(--muted);
+    }
+
+    /* Employee Department */
+
+    .etable td.c-dep {
+        grid-column: 2;
+        grid-row: 2;
+        font-size: 13px;
+        color: var(--muted);
+        text-align: right;
+    }
+}
