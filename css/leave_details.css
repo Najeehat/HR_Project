@@ -1,0 +1,376 @@
+
+/* Leave Details Page */
+
+/* Page Heading */
+
+.lhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 8px 0 18px;
+}
+
+/* Leave Button */
+
+.lpill2 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 128px;
+    height: 36px;
+    padding: 0 24px;
+    border-radius: 999px;
+    border: 1.5px solid var(--accent);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 500;
+    background: #fff;
+}
+
+/* Back Button */
+
+.bk {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+/* Section Headings */
+
+.lh1 {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 16px;
+}
+
+.lh2 {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 36px 0 14px;
+}
+
+/* Leave Balance Cards */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 900px;
+}
+
+.lcard {
+    background: #a69fd9;
+    border-radius: 18px;
+    padding: 16px 12px;
+    text-align: center;
+    box-shadow: 0 3px 6px rgba(60, 40, 140, 0.28);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #1b1540;
+}
+
+.lcard span {
+    font-size: 13px;
+}
+
+.lcard b {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+/* Leave History Table */
+
+.htable {
+    width: 100%;
+    max-width: 900px;
+    border-collapse: collapse;
+}
+
+.htable th {
+    font-size: 16px;
+    font-weight: 500;
+    text-align: left;
+    padding: 0 8px 16px;
+}
+
+.htable td {
+    padding: 12px 8px;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+/* Highlighted Table Row */
+
+.htable tr.hl {
+    background: rgba(94, 78, 181, 0.1);
+}
+
+/* Leave Status */
+
+.spill {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.spill.pending {
+    background: #fde8d4;
+    color: #8a4f00;
+}
+
+.spill.approved {
+    background: #d7f5e3;
+    color: #0b6b3f;
+}
+
+.spill.rejected {
+    background: #fbe0e0;
+    color: #a11a1a;
+}
+
+/* Leave Action Buttons */
+
+.acts {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.act {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 50%;
+    padding: 0;
+    font-size: 16px;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* Approve Button */
+
+.act.ok {
+    background: #2eab57;
+}
+
+/* Reject Button */
+
+.act.no {
+    background: #d93a49;
+}
+
+/* Information Button */
+
+.act.info {
+    background: none;
+    color: #6d6a86;
+    font-size: 22px;
+    width: 32px;
+    height: 32px;
+}
+
+.act:hover {
+    filter: brightness(0.92);
+}
+
+/* Leave Dialog */
+
+.dlg {
+    border: none;
+    border-radius: 16px;
+    padding: 24px;
+    width: min(440px, 92vw);
+    box-shadow: 0 20px 60px rgba(20, 10, 60, 0.35);
+    color: var(--ink);
+}
+
+.dlg::backdrop {
+    background: rgba(20, 10, 60, 0.45);
+}
+
+.dlg h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+/* Dialog Information */
+
+.dl {
+    margin: 0 0 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 14px;
+}
+
+.dl dt {
+    font-weight: 600;
+}
+
+.dl dd {
+    margin: 0;
+    text-align: right;
+    color: #3d3b4d;
+    overflow-wrap: anywhere;
+}
+
+/* Leave Comment */
+
+#lvCommentWrap label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 12px 0 6px;
+}
+
+#lvComment {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #c3bce6;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+    resize: vertical;
+}
+
+/* Dialog Error Message */
+
+.dlg-err {
+    color: var(--err);
+    font-size: 13px;
+    margin-top: 10px;
+    min-height: 1em;
+}
+
+/* Dialog Buttons */
+
+.dlg-btns {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.dlg-btns button {
+    height: 40px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Cancel Button */
+
+.dlg-cancel {
+    background: #ece9f7;
+    color: #1e1b3a;
+}
+
+/* Confirm Button */
+
+.dlg-ok {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* Danger Button */
+
+.dlg-ok.danger {
+    background: #d93a49;
+}
+
+.dlg-ok:disabled {
+    opacity: 0.6;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 700px) {
+    /* Leave Balance Cards */
+
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Leave History Table */
+
+    .htable,
+    .htable tbody {
+        display: block;
+    }
+
+    .htable thead {
+        display: none;
+    }
+
+    .htable tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 4px 12px;
+        padding: 14px 4px;
+        border-bottom: 2px solid #d3cfe6;
+    }
+
+    .htable td {
+        padding: 0;
+    }
+
+    /* Leave Type */
+
+    .htable td:nth-child(1) {
+        grid-column: 1;
+        font-weight: 600;
+    }
+
+    /* Leave Dates */
+
+    .htable td:nth-child(2) {
+        grid-column: 1;
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    .htable td:nth-child(3) {
+        grid-column: 1;
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    /* Leave Status */
+
+    .htable td:nth-child(4) {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+    }
+
+    /* Leave Actions */
+
+    .htable td:nth-child(5) {
+        grid-column: 2;
+        grid-row: 2 / span 2;
+        justify-self: end;
+        align-self: center;
+    }
+}
