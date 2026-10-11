@@ -1,0 +1,192 @@
+
+/* Register Page */
+
+/* Page Layout */
+
+.rpage {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: clamp(20px, 4vh, 40px) clamp(16px, 4vw, 48px) 40px;
+}
+
+/* Page Title */
+
+.rtitle {
+    font-size: 28px;
+    font-weight: 500;
+    margin-bottom: 14px;
+}
+
+/* Register Grid */
+
+.rgrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+}
+
+/* Register Card */
+
+.rcard {
+    background: #f7f8fa;
+    border-radius: 6px 6px 22px 22px;
+    padding: clamp(24px, 4vw, 48px) clamp(20px, 5vw, 64px) 34px;
+    box-shadow: 0 1px 3px rgba(40, 30, 100, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Form Labels */
+
+.rf label {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+/* Input Fields */
+
+.rbox {
+    display: flex;
+    align-items: center;
+    height: 46px;
+    padding: 0 16px;
+    border-radius: 6px;
+    background: #c3bce6;
+}
+
+.rbox:focus-within {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
+.rbox input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: none;
+    outline: none;
+    font-size: 14px;
+    color: var(--ink);
+}
+
+.rbox input::placeholder {
+    color: #5a5775;
+    opacity: 1;
+}
+
+/* Password Visibility Button */
+
+.eye {
+    background: none;
+    border: none;
+    display: flex;
+    padding: 6px;
+    font-size: 18px;
+    color: #6d6a86;
+    border-radius: 50%;
+}
+
+.eye:hover {
+    color: var(--ink);
+}
+
+/* Error Message */
+
+.rcard .err {
+    margin-top: -4px;
+}
+
+/* Sign Up Button */
+
+.signup {
+    align-self: center;
+    min-width: 220px;
+    height: 44px;
+    margin-top: 6px;
+    border: none;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.signup:hover {
+    filter: brightness(1.1);
+}
+
+.signup:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* Login Link */
+
+.ralt {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.ralt a {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* Register Image Section */
+
+.rart {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.rart img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Welcome Text */
+
+.tag {
+    font-size: clamp(30px, 4vw, 56px);
+    line-height: 1.1;
+    font-weight: 800;
+    color: var(--accent);
+    text-transform: uppercase;
+}
+
+/* Tablet Responsive Design */
+
+@media (max-width: 899px) {
+    .rgrid {
+        grid-template-columns: 1fr;
+    }
+
+    .rart {
+        order: 2;
+        max-width: 480px;
+    }
+
+    .rtitle {
+        font-size: 24px;
+    }
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 480px) {
+    .rf label {
+        font-size: 16px;
+    }
+
+    .signup {
+        width: 100%;
+    }
+}
