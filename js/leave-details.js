@@ -1,4 +1,5 @@
 
+
 /* Employee Leave Details Page */
 
 (function () {
@@ -55,11 +56,15 @@
     /* Load Employee and Leave Information */
 
     function load() {
+
         return Promise.all([
+
             HR.api(
                 CFG.EMPLOYEES_PATH + '/' + encodeURIComponent(empId)
             ),
+
             HR.api(CFG.LEAVES_PATH)
+
         ])
         .then(function (r) {
 
@@ -74,6 +79,7 @@
             /* Get Leave Requests for This Employee */
 
             requests = (r[1].data || []).filter(function (l) {
+
                 return l.employee &&
                     (l.employee._id || l.employee) === empId;
             });
@@ -125,9 +131,11 @@
     /* Create Table Cell */
 
     function cell(tr, node) {
+
         var td = document.createElement('td');
 
         td.appendChild(node);
+
         tr.appendChild(td);
     }
 
@@ -140,16 +148,19 @@
     /* Create Action Button */
 
     function actionButton(cls, icon, label, fn) {
+
         var b = document.createElement('button');
 
         b.type = 'button';
+
         b.className = 'act ' + cls;
 
         b.setAttribute('aria-label', label);
 
         b.title = label;
 
-        b.innerHTML = '<svg><use href="#' + icon + '"/></svg>';
+        b.innerHTML =
+            '<svg><use href="#' + icon + '"/></svg>';
 
         b.addEventListener('click', fn);
 
@@ -159,6 +170,7 @@
     /* Display Employee Leave Requests */
 
     function draw() {
+
         body.innerHTML = '';
 
         requests.forEach(function (l) {
@@ -414,6 +426,7 @@
         /* Handle Successful Update */
 
         .then(function (res) {
+
             dlg.close();
 
             HR.toast(
@@ -442,7 +455,10 @@
 
     load()
         .catch(function (err) {
+
             msg.hidden = false;
+
             msg.textContent = err.message;
         });
+
 })();
