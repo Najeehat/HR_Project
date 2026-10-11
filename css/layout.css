@@ -1,0 +1,461 @@
+
+/* Layout CSS */
+
+/* Sidebar */
+
+.side {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 240px;
+    background: var(--side);
+    color: #fff;
+    padding: 96px 16px 28px;
+    display: flex;
+    flex-direction: column;
+    z-index: 30;
+}
+
+/* Sidebar Navigation */
+
+.nav {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    min-height: 44px;
+}
+
+.nav a:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.nav a[aria-current="page"] {
+    background: var(--side-on);
+}
+
+.nav svg {
+    font-size: 17px;
+}
+
+.nav.foot {
+    margin-top: auto;
+}
+
+/* Main App Layout */
+
+.app {
+    margin-left: 240px;
+    min-height: 100vh;
+}
+
+/* Top Bar */
+
+.top {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 24px;
+    padding: 0 32px;
+}
+
+/* Top Search Bar */
+
+.search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(60, 40, 140, 0.15);
+    width: 200px;
+    color: #666;
+}
+
+.search input {
+    border: none;
+    background: none;
+    outline: none;
+    width: 100%;
+    font-size: 12px;
+    color: #222;
+}
+
+.search:focus-within {
+    outline: 3px solid var(--focus);
+}
+
+/* User Profile */
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    background: none;
+    border: none;
+    padding: 8px;
+    color: var(--ink);
+}
+
+.user img {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Notification Bell */
+
+.bellsm {
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-size: 18px;
+    display: flex;
+    padding: 6px;
+}
+
+/* Dropdown Position */
+
+.sw,
+.pw {
+    position: relative;
+}
+
+/* Dropdown Menu */
+
+.pop {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 300px;
+    max-height: min(70vh, 440px);
+    overflow: auto;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 10px 36px rgba(40, 30, 100, 0.25);
+    padding: 8px;
+    z-index: 40;
+}
+
+/* Search Results Dropdown */
+
+.pop.results {
+    left: 0;
+    right: auto;
+    width: 340px;
+}
+
+.pop-h {
+    font-size: 15px;
+    font-weight: 600;
+    padding: 8px 10px 6px;
+}
+
+.pop-empty {
+    padding: 14px 12px;
+    font-size: 13px;
+    color: var(--muted);
+    list-style: none;
+}
+
+/* Notification List */
+
+.nlist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nlist li:not(.pop-empty) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+/* Dropdown Avatars */
+
+.nlist .av,
+.who .av,
+.opt .av {
+    width: 36px;
+    height: 36px;
+    font-size: 12px;
+}
+
+/* Dropdown Text */
+
+.nlist strong,
+.who strong,
+.opt strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nlist small,
+.who small,
+.opt small {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* User Information */
+
+.who {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-bottom: 1px solid #e6e3f4;
+    margin-bottom: 6px;
+}
+
+/* Dropdown Menu Items */
+
+.pop-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    min-height: 44px;
+    color: var(--ink);
+}
+
+.pop-item svg {
+    font-size: 17px;
+    color: var(--accent);
+}
+
+.pop-item:hover,
+.opt:hover,
+.opt.on {
+    background: #efecfa;
+}
+
+button.pop-item {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+}
+
+.pop-item.sep {
+    border-top: 1px solid #e6e3f4;
+    border-radius: 0 0 10px 10px;
+    margin-top: 6px;
+    padding-top: 14px;
+}
+
+/* Search Result Options */
+
+.opt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--ink);
+}
+
+.opt .av svg {
+    font-size: 16px;
+}
+
+.opt-tx {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* View All Results */
+
+.opt-all {
+    display: block;
+    padding: 12px 10px 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    border-top: 1px solid #e6e3f4;
+    margin-top: 6px;
+}
+
+.opt-all:hover {
+    text-decoration: underline;
+}
+
+/* Main Content */
+
+main {
+    padding: 0 32px 48px;
+}
+
+main:focus {
+    outline: none;
+}
+
+/* Mobile Menu */
+
+.menu,
+.side-close,
+.scrim {
+    display: none;
+}
+
+/* Open Menu Button */
+
+.menu {
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: none;
+    color: var(--accent);
+    font-size: 26px;
+    border-radius: 10px;
+    margin-right: auto;
+    padding: 0;
+}
+
+/* Close Sidebar Button */
+
+.side-close {
+    position: absolute;
+    top: 20px;
+    left: 16px;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-size: 22px;
+    padding: 0;
+}
+
+/* Tablet Responsive Design */
+
+@media (max-width: 899px) {
+    .side {
+        transform: translateX(-100%);
+        visibility: hidden;
+        transition: transform 0.25s ease, visibility 0.25s;
+        width: min(280px, 84vw);
+        padding-top: 84px;
+    }
+
+    body.nav-open .side {
+        transform: none;
+        visibility: visible;
+        box-shadow: 0 0 40px rgba(20, 10, 60, 0.4);
+    }
+
+    /* Sidebar Backdrop */
+
+    .scrim {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(20, 10, 60, 0.45);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s;
+        z-index: 25;
+    }
+
+    body.nav-open .scrim {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    /* Mobile Navigation Buttons */
+
+    .side-close,
+    .menu {
+        display: flex;
+    }
+
+    /* App Layout */
+
+    .app {
+        margin-left: 0;
+    }
+
+    .top {
+        height: 68px;
+        padding: 0 16px;
+        gap: 12px;
+    }
+
+    main {
+        padding: 0 20px 40px;
+    }
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 700px) {
+    .sw {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .pop,
+    .pop.results {
+        position: fixed;
+        top: 72px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+    }
+
+    main {
+        padding: 0 16px 32px;
+    }
+}
+
+/* Small Mobile Screens */
+
+@media (max-width: 380px) {
+    .top {
+        gap: 6px;
+        padding: 0 10px;
+    }
+
+    .user span {
+        display: none;
+    }
+}
