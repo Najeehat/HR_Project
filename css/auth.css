@@ -1,0 +1,203 @@
+
+/* Login and Register Page */
+
+.login {
+    min-height: 100vh;
+    padding: 5vh 5vw;
+    display: grid;
+    grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+    gap: 3vw;
+    background: var(--bg);
+}
+
+/* Login Card */
+
+.lcard {
+    background: var(--tile);
+    border-radius: 48px;
+    min-height: min(80vh, 820px);
+    padding: 40px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.lcard h1 {
+    text-align: center;
+    font-size: clamp(20px, 1.8vw, 26px);
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 28px;
+}
+
+/* Login Form */
+
+.lcard form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.lcard .ok,
+.lcard .err {
+    margin: -8px 0;
+}
+
+/* Input Fields */
+
+.fld {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 52px;
+    padding: 0 20px;
+    background: var(--pill);
+    border-radius: 999px;
+    color: var(--accent);
+}
+
+.fld label {
+    font-weight: 700;
+    font-size: 17px;
+    white-space: nowrap;
+}
+
+.fld .box {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.fld input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: none;
+    outline: none;
+    font-size: 16px;
+    color: var(--ink);
+}
+
+.fld input::placeholder {
+    color: #a9a3d3;
+    opacity: 1;
+}
+
+.fld:focus-within {
+    outline: 3px solid var(--focus);
+}
+
+/* Password Visibility Button */
+
+.eye {
+    background: none;
+    border: none;
+    display: flex;
+    padding: 6px;
+    font-size: 18px;
+    color: var(--accent);
+    border-radius: 50%;
+}
+
+/* Forgot Password Link */
+
+.forgot {
+    align-self: flex-end;
+    font-size: 13px;
+    color: var(--accent);
+    text-decoration: none;
+    margin-top: -6px;
+}
+
+.forgot:hover {
+    text-decoration: underline;
+}
+
+/* Login and Register Button */
+
+.go {
+    align-self: center;
+    min-width: 200px;
+    height: 44px;
+    border: none;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.go:hover {
+    filter: brightness(1.1);
+}
+
+.go:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* Register Link */
+
+.reg {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 14px;
+}
+
+.reg a {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* Welcome Text */
+
+.tag {
+    align-self: end;
+    font-size: clamp(32px, 4.4vw, 64px);
+    line-height: 1.08;
+    font-weight: 800;
+    color: var(--accent);
+    text-transform: uppercase;
+}
+
+/* Tablet Responsive Design */
+
+@media (max-width: 899px) {
+    .login {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        padding: 24px 16px 32px;
+    }
+
+    .lcard {
+        min-height: 0;
+        border-radius: 36px;
+        padding: 36px 7%;
+    }
+
+    .tag {
+        align-self: flex-start;
+        font-size: clamp(30px, 8vw, 48px);
+        padding: 0 8px;
+    }
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 700px) {
+    .fld {
+        padding: 0 16px;
+        gap: 8px;
+    }
+
+    .fld label {
+        font-size: 15px;
+    }
+
+    .fld input {
+        font-size: 14px;
+    }
+}
