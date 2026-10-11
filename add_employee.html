@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Add Employee </title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/add-employee.css">
+</head>
+<body data-page="add-employee" data-nav="employees">
+
+<main id="main" tabindex="-1">
+  <div class="ahead">
+    <a class="bk" href="employees.html" aria-label="Back to employees"><svg><use href="#i-back"/></svg></a>
+    <h1>Employee Information</h1>
+  </div>
+
+  <form class="acard" id="addForm">
+    <div class="photo-row">
+      <div class="photo" aria-hidden="true">
+        <svg id="photoIcon" viewBox="0 0 64 64"><circle cx="32" cy="18" r="8"/><rect x="14" y="32" width="36" height="16" rx="8"/></svg>
+        <img id="photoPrev" alt="" hidden>
+      </div>
+      <button class="upl" id="uploadBtn" type="button">Upload Photo</button>
+      <input id="f-photo" type="file" accept="image/*" hidden>
+    </div>
+
+    <div class="afgrid">
+      <div class="af"><label for="f-name">Full name</label><input id="f-name" name="name" type="text" required autocomplete="off" placeholder="e.g John addo"></div>
+      <div class="af"><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" required autocomplete="off" placeholder="e.g 09785374677"></div>
+
+      <div class="af"><label for="f-email">Email address</label><input id="f-email" name="email" type="email" required autocomplete="off" placeholder="e.g johnad543673@gmail.com"></div>
+      <div class="af"><label for="f-dob">D.O.B</label><input id="f-dob" name="dob" type="date"></div>
+
+      <div class="af"><label for="f-job">Job title / Role</label><input id="f-job" name="job" type="text" required autocomplete="off" placeholder="e.g Software engineer"></div>
+      <div class="af"><label for="f-gender">Gender</label>
+        <select id="f-gender" name="gender"><option value="" selected disabled>Select</option><option>Male</option><option>Female</option></select></div>
+
+      <div class="af"><label for="f-start">Employment start date</label><input id="f-start" name="start" type="date" required></div>
+      <div class="af"><label for="f-type">Employment type</label>
+        <select id="f-type" name="type" required><option value="" selected disabled>Select type</option><option>Full-Time</option><option>Part-Time</option><option>Contract</option></select></div>
+
+      <div class="af"><label for="f-dept">Department</label>
+        <select id="f-dept" name="dept" required><option value="" selected disabled>Select department</option><option>IT</option><option>HR</option><option>Finance</option><option>Marketing</option><option>Sales</option><option>Operations</option></select></div>
+      <div class="af"><label for="f-id">Employee ID</label><input id="f-id" name="empid" type="text" required autocomplete="off" placeholder="e.g 154356"></div>
+
+      <div class="af"><label for="f-address">Residential Address</label><input id="f-address" name="address" type="text" autocomplete="off" placeholder="e.g 12 Admiralty Way, Lekki"></div>
+      <div class="af"><label for="f-salary">Basic Salary</label><input id="f-salary" name="salary" type="text" inputmode="numeric" autocomplete="off" placeholder="₦200,000"></div>
+    </div>
+
+    <p class="ferr" id="addErr" role="alert"></p>
+    <div class="actions-row"><button class="save" id="saveBtn" type="submit">Add</button></div>
+  </form>
+</main>
+
+<dialog class="dlg" id="pwDlg" aria-labelledby="pwTitle">
+  <h2 id="pwTitle">Employee added</h2>
+  <p>Give this temporary password to <strong id="pwWho"></strong>. It is shown only once, so copy it now.</p>
+  <p class="pw-box"><code id="pwValue"></code></p>
+  <p class="pw-problem" id="pwProblem" role="alert"></p>
+  <div class="dlg-btns">
+    <button type="button" class="dlg-cancel" id="pwCopy">Copy</button>
+    <button type="button" class="dlg-ok" id="pwDone">Done</button>
+  </div>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/add-employee.js"></script>
+</body>
+</html>
