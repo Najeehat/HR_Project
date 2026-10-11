@@ -1,0 +1,192 @@
+
+/* Leave Management Page */
+
+/* Page Heading */
+
+.head {
+    margin-bottom: 0;
+}
+
+/* Leave Tools */
+
+.ltools {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 36px 0 36px;
+}
+
+/* Leave Button */
+
+.lpill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 200px;
+    height: 44px;
+    padding: 0 28px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Leave List */
+
+.llist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Leave Rows */
+
+.lrow {
+    display: grid;
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) 96px;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 8px;
+    border-bottom: 2px solid #d3cfe6;
+    font-size: 14px;
+}
+
+/* Employee Name */
+
+.l-name {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-width: 0;
+}
+
+.l-name span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Leave Status */
+
+.l-st {
+    font-weight: 500;
+}
+
+/* Pending Status */
+
+.st-pending {
+    color: #9a5a00;
+}
+
+/* Approved Status */
+
+.st-approved {
+    color: #0b6b3f;
+}
+
+/* Rejected Status */
+
+.st-rejected {
+    color: #a11a1a;
+}
+
+/* View Button */
+
+.viewbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    box-shadow: 0 1px 3px rgba(60, 40, 140, 0.25);
+}
+
+.viewbtn:hover {
+    background: #f4f2fc;
+}
+
+.viewbtn[aria-disabled="true"] {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 700px) {
+    /* Leave Tools */
+
+    .ltools {
+        margin: 20px 0 20px;
+    }
+
+    .lpill {
+        min-width: 0;
+        flex: 1;
+    }
+
+    /* Leave Rows */
+
+    .lrow {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "name st"
+            "type view"
+            "days view";
+        gap: 4px 12px;
+        padding: 14px 4px;
+    }
+
+    /* Employee Name */
+
+    .l-name {
+        grid-area: name;
+        gap: 12px;
+        font-size: 15px;
+        font-weight: 500;
+    }
+
+    /* Leave Status */
+
+    .l-st {
+        grid-area: st;
+        justify-self: end;
+    }
+
+    /* Leave Type */
+
+    .l-type {
+        grid-area: type;
+        padding-left: 48px;
+        color: var(--muted);
+    }
+
+    /* Leave Days */
+
+    .l-days {
+        grid-area: days;
+        padding-left: 48px;
+        color: var(--muted);
+    }
+
+    /* View Button */
+
+    .viewbtn {
+        grid-area: view;
+        width: 84px;
+    }
+
+    /* Employee Avatar */
+
+    .lrow .av {
+        width: 36px;
+        height: 36px;
+        font-size: 12px;
+    }
+}
