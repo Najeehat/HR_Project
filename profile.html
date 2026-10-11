@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Profile </title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/profile.css">
+</head>
+<body data-page="profile" data-nav="employees">
+
+<main id="main" tabindex="-1">
+  <div class="phead">
+    <a class="bk" href="employees.html" aria-label="Back to employees"><svg><use href="#i-back"/></svg></a>
+    <h1>Profile</h1>
+  </div>
+
+  <section class="pcard" aria-label="Employee profile">
+    <div class="ptop">
+      <div class="photo" id="pPhoto" aria-hidden="true"></div>
+
+      <div class="pinfo">
+        <div class="prow">
+          <h2 id="pName">Loading…</h2>
+          <div class="pactions">
+            <a class="iconbtn" id="editBtn" href="employees.html" aria-label="Edit employee"><svg><use href="#i-edit"/></svg></a>
+            <button class="deact" type="button" id="deactBtn"><span id="deactText">Deactivate</span><svg class="trash"><use href="#i-trash"/></svg></button>
+          </div>
+        </div>
+
+        <div class="pbody">
+          <button class="msgbtn" type="button" data-msg="Messaging is coming soon.">Message <svg><use href="#i-msg"/></svg></button>
+          <div class="meta">
+            <div class="m"><b>D.O.B :</b><span data-f="dob">—</span></div>
+            <div class="m"><b>Employee ID:</b><span data-f="empid">—</span></div>
+          </div>
+          <div class="meta">
+            <div class="m"><b>Type:</b><span data-f="type">—</span></div>
+            <div class="m"><b>Start Date:</b><span data-f="start">—</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ptabs" role="tablist" aria-label="Profile sections">
+      <button class="ptab" role="tab" id="t-overview" aria-controls="v-overview" aria-selected="true">Overview</button>
+      <button class="ptab" role="tab" id="t-payroll" aria-controls="v-payroll" aria-selected="false" tabindex="-1">Payroll</button>
+      <button class="ptab" role="tab" id="t-leave" aria-controls="v-leave" aria-selected="false" tabindex="-1">Leave</button>
+    </div>
+
+    <div class="pcols" id="v-overview" role="tabpanel" aria-labelledby="t-overview">
+      <section class="pc">
+        <h3>Personal Information</h3>
+        <dl>
+          <div class="r"><dt>Phone</dt><dd data-f="phone">—</dd></div>
+          <div class="r"><dt>Email</dt><dd data-f="email">—</dd></div>
+          <div class="r"><dt>Status</dt><dd data-f="status">—</dd></div>
+        </dl>
+      </section>
+      <section class="pc">
+        <h3>Employment Information</h3>
+        <dl>
+          <div class="r"><dt>Start Date</dt><dd data-f="start2">—</dd></div>
+          <div class="r"><dt>Department</dt><dd data-f="dept">—</dd></div>
+          <div class="r"><dt>Job Title</dt><dd data-f="job">—</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <div class="pcols" id="v-payroll" role="tabpanel" aria-labelledby="t-payroll" hidden>
+      <section class="pc">
+        <h3>Salary</h3>
+        <dl>
+          <div class="r"><dt>Basic salary</dt><dd data-f="base">—</dd></div>
+          <div class="r"><dt>Pay frequency</dt><dd data-f="freq">—</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <div class="pcols" id="v-leave" role="tabpanel" aria-labelledby="t-leave" hidden>
+      <section class="pc">
+        <h3>Leave balance (days)</h3>
+        <dl>
+          <div class="r"><dt>Annual</dt><dd data-f="l-annual">—</dd></div>
+          <div class="r"><dt>Sick</dt><dd data-f="l-sick">—</dd></div>
+          <div class="r"><dt>Maternity</dt><dd data-f="l-maternity">—</dd></div>
+          <div class="r"><dt>Casual</dt><dd data-f="l-casual">—</dd></div>
+        </dl>
+      </section>
+    </div>
+  </section>
+</main>
+
+<dialog class="dlg" id="confirmDlg" aria-labelledby="dlgTitle">
+  <h2 id="dlgTitle">Deactivate employee?</h2>
+  <p id="dlgText"></p>
+  <div class="dlg-btns">
+    <button type="button" class="dlg-cancel" id="dlgCancel">Cancel</button>
+    <button type="button" class="dlg-ok" id="dlgOk">Deactivate</button>
+  </div>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>
