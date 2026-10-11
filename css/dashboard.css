@@ -1,0 +1,200 @@
+
+/* Dashboard Page */
+
+/* Dashboard Heading */
+
+.dh {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.dh h1 {
+    font-size: 36px;
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+.dh p {
+    margin-top: 6px;
+    font-size: 18px;
+}
+
+/* Dashboard Statistics */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin: 32px 0 40px;
+}
+
+/* Statistics Cards */
+
+.stat {
+    background: var(--tile);
+    color: #fff;
+    border-radius: 28px;
+    padding: 32px;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+}
+
+.stat > span {
+    font-size: 20px;
+}
+
+.stat b {
+    font-size: 56px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.stat b.amt {
+    font-size: 32px;
+    font-weight: 500;
+}
+
+/* Section Heading */
+
+.sec {
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+/* Recent Activities */
+
+.act {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.act li {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Activity Avatar */
+
+.act .av {
+    width: 52px;
+    height: 52px;
+    font-size: 16px;
+}
+
+/* Activity Information */
+
+.act .tx {
+    flex: 1;
+    min-width: 0;
+}
+
+.act strong {
+    display: block;
+    font-weight: 500;
+    font-size: 18px;
+}
+
+.act small {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.act time {
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Tablet Responsive Design */
+
+@media (max-width: 1100px) {
+    .stats {
+        gap: 16px;
+    }
+
+    .stat {
+        padding: 24px;
+        min-height: 170px;
+    }
+
+    .stat b {
+        font-size: 44px;
+    }
+
+    .stat b.amt {
+        font-size: 26px;
+    }
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 700px) {
+    .dh h1 {
+        font-size: 26px;
+    }
+
+    .dh p {
+        font-size: 15px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin: 22px 0 30px;
+    }
+
+    .stat {
+        min-height: 120px;
+        padding: 22px 24px;
+        border-radius: 24px;
+    }
+
+    .stat > span {
+        font-size: 17px;
+    }
+
+    .stat b {
+        font-size: 44px;
+    }
+
+    .stat b.amt {
+        font-size: 28px;
+    }
+
+    .sec {
+        font-size: 20px;
+        margin-bottom: 16px;
+    }
+
+    .act {
+        gap: 18px;
+    }
+
+    .act li {
+        gap: 14px;
+    }
+
+    .act .av {
+        width: 44px;
+        height: 44px;
+        font-size: 14px;
+    }
+
+    .act strong {
+        font-size: 16px;
+    }
+
+    .act time {
+        font-size: 12px;
+    }
+}
