@@ -1,0 +1,453 @@
+
+/* Employee Profile Page */
+
+/* Page Heading */
+
+.phead {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.phead h1 {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+/* Back Button */
+
+.bk {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+/* Employee Profile Card */
+
+.pcard {
+    background: #f7f8fa;
+    border-radius: 18px;
+    padding: 26px 30px 32px;
+    box-shadow: 0 1px 3px rgba(40, 30, 100, 0.1);
+    min-height: 420px;
+}
+
+/* Profile Top Section */
+
+.ptop {
+    display: grid;
+    grid-template-columns: 122px minmax(0, 1fr);
+    gap: 24px;
+}
+
+/* Employee Photo */
+
+.photo {
+    width: 122px;
+    height: 122px;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* Employee Information */
+
+.pinfo {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.pinfo.top {
+    justify-content: flex-start;
+    gap: 0;
+}
+
+/* Employee Name and Actions */
+
+.prow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.prow h2 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #1e1b3a;
+}
+
+.pactions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Profile Icon Buttons */
+
+.iconbtn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 10px;
+    background: none;
+    color: var(--accent);
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.iconbtn:hover {
+    background: #ece9f7;
+}
+
+/* Employee Subtitle */
+
+.sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+/* Deactivate Employee Button */
+
+.deact {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 10px;
+    background: #ece9f7;
+    font-size: 16px;
+    font-weight: 500;
+    color: #1e1b3a;
+}
+
+.deact:hover {
+    filter: brightness(0.96);
+}
+
+.deact .trash {
+    font-size: 19px;
+    color: #e0455a;
+}
+
+.deact:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* Profile Body */
+
+.pbody {
+    display: grid;
+    grid-template-columns: minmax(120px, 1fr) minmax(0, 1.15fr) minmax(0, 1.15fr);
+    gap: 12px 20px;
+    align-items: end;
+}
+
+/* Message Button */
+
+.msgbtn {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 8px;
+    background: #a69fd9;
+    color: #1b1540;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(60, 40, 140, 0.3);
+}
+
+.msgbtn:hover {
+    filter: brightness(0.95);
+}
+
+/* Employee Details */
+
+.meta {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.m {
+    display: flex;
+    gap: 18px;
+    font-size: 16px;
+    flex-wrap: wrap;
+}
+
+.m b {
+    font-weight: 600;
+    color: #1e1b3a;
+    min-width: min-content;
+}
+
+.m span {
+    color: #1e1b3a;
+    overflow-wrap: anywhere;
+}
+
+/* Profile Tabs */
+
+.ptabs {
+    display: flex;
+    gap: 28px;
+    margin: 30px 0 20px;
+    flex-wrap: wrap;
+}
+
+.ptab {
+    min-width: 92px;
+    height: 40px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 8px;
+    background: #ece9f7;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e1b3a;
+}
+
+.ptab[aria-selected="true"] {
+    background: #a69fd9;
+}
+
+.ptab:hover {
+    filter: brightness(0.97);
+}
+
+/* Profile Information Cards */
+
+.pcols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.pc {
+    background: #eeebe8;
+    border-radius: 12px;
+    padding: 20px 22px 24px;
+    min-width: 0;
+}
+
+.pc h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #111;
+    margin-bottom: 16px;
+}
+
+/* Information List */
+
+.pc dl {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.r {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 14px;
+}
+
+.r dt {
+    font-weight: 500;
+    color: #111;
+}
+
+.r dd {
+    margin: 0;
+    color: #3d3b4d;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* Employee Status */
+
+.r dd.active {
+    color: #43a047;
+    font-weight: 500;
+}
+
+.r dd.inactive {
+    color: var(--err);
+    font-weight: 500;
+}
+
+/* Confirmation Dialog */
+
+.dlg {
+    border: none;
+    border-radius: 16px;
+    padding: 24px;
+    max-width: min(420px, 92vw);
+    box-shadow: 0 20px 60px rgba(20, 10, 60, 0.35);
+    color: var(--ink);
+}
+
+.dlg::backdrop {
+    background: rgba(20, 10, 60, 0.45);
+}
+
+.dlg h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.dlg p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* Dialog Buttons */
+
+.dlg-btns {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.dlg-btns button {
+    height: 40px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Cancel Button */
+
+.dlg-cancel {
+    background: #ece9f7;
+    color: #1e1b3a;
+}
+
+/* Confirm Button */
+
+.dlg-ok {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* Danger Button */
+
+.dlg-ok.danger {
+    background: #d93a49;
+}
+
+.dlg-ok:disabled {
+    opacity: 0.6;
+}
+
+/* Tablet Responsive Design */
+
+@media (max-width: 899px) {
+    .pbody {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .msgbtn {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 700px) {
+    .phead h1 {
+        font-size: 24px;
+    }
+
+    .pcard {
+        padding: 20px 16px 24px;
+        border-radius: 14px;
+    }
+
+    .ptop {
+        grid-template-columns: 88px minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .photo {
+        width: 88px;
+        height: 88px;
+        font-size: 30px;
+    }
+
+    .prow h2 {
+        font-size: 19px;
+    }
+
+    .pbody {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .pcols {
+        grid-template-columns: 1fr;
+    }
+
+    .ptabs {
+        gap: 10px;
+    }
+
+    .ptab {
+        flex: 1;
+        min-width: 0;
+        padding: 0 8px;
+        font-size: 14px;
+    }
+
+    .m {
+        font-size: 15px;
+        gap: 12px;
+    }
+}
+
+/* Small Mobile Screens */
+
+@media (max-width: 560px) {
+    .ptop {
+        grid-template-columns: 1fr;
+    }
+
+    .pinfo {
+        gap: 16px;
+    }
+}
