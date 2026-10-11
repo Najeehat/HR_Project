@@ -3,267 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Employee Portal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">
+<title>Sign in Page</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/auth.css">
 </head>
 <body data-page="login">
 
-<!-- Icon sprite -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></symbol>
-<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 010 7M22 20c0-3-1.5-5-4-5.8"/></symbol>
-<symbol id="i-pay" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></symbol>
-<symbol id="i-leave" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
-<symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L3 21l1.9-6.2A8 8 0 1121 12z"/></symbol>
-<symbol id="i-rep" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></symbol>
-<symbol id="i-set" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
-<symbol id="i-out" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></symbol>
-<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 20a2 2 0 004 0"/></symbol>
-<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
-<symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></symbol>
-<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
-<symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
-<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
-<symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></symbol>
-<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
-<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-<symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></symbol>
-</defs></svg>
-
-<!-- LOGIN -->
-<section class="page login" id="login" hidden>
+<section class="login">
   <div class="lcard">
-    <h1><span class="dk">Welcome Back</span><span class="mb">Welcome back</span></h1>
-    <p class="sub mb">Sign in to continue</p>
+    <h1>Welcome Back</h1>
     <form id="loginForm" novalidate>
       <div class="fld">
-        <label for="u"><span class="dk">Username:</span><span class="mb">Email address</span></label>
-        <div class="box"><input id="u" type="text" autocomplete="username" data-pd="example@gmail.com" data-pm="you@email.com"></div>
+        <label for="u">Username:</label>
+        <div class="box"><input id="u" type="text" autocomplete="username" placeholder="example@gmail.com"></div>
       </div>
       <div class="fld">
-        <label for="p"><span class="dk">Password:</span><span class="mb">Password</span></label>
-        <div class="box"><input id="p" type="password" autocomplete="current-password" data-pd="******" data-pm="Enter your password">
-          <button type="button" class="eye" aria-label="Show password"><svg><use href="#i-eye"/></svg></button></div>
+        <label for="p">Password:</label>
+        <div class="box"><input id="p" type="password" autocomplete="current-password" placeholder="******">
+          <button type="button" class="eye" aria-label="Show password"><svg><use href="#i-eyeoff"/></svg></button></div>
       </div>
-      <a href="#/login" class="forgot"><span class="dk">forget password?</span><span class="mb">Forget password?</span></a>
+      <a href="#" class="forgot" data-msg="Password reset is not available yet.">forget password?</a>
       <p id="loginOk" class="ok" role="status"></p>
       <p id="err" class="err" role="alert"></p>
-      <button type="submit" class="go"><span class="dk">Login</span><span class="mb">Sign in</span></button>
+      <button type="submit" class="go">Login</button>
     </form>
-    <p class="reg"><span>Don't have an account? </span><a href="#/register"><span class="dk">Register</span><span class="mb">contact HR</span></a></p>
+    <p class="reg"><span>Don't have an account? </span><a href="register.html">Register</a></p>
   </div>
-  <p class="tag dk">Better HR,<br>Happier team.</p>
+  <p class="tag">Better HR,<br>Happier team.</p>
 </section>
 
-<!-- REGISTER -->
-<section class="page login" id="register" hidden>
-  <div class="lcard">
-    <h1>Create account</h1>
-    <form id="registerForm" novalidate>
-      <div class="fld">
-        <label for="r-email">Email:</label>
-        <div class="box"><input id="r-email" type="email" autocomplete="email" placeholder="example@gmail.com"></div>
-      </div>
-      <div class="fld">
-        <label for="r-pass">Password:</label>
-        <div class="box"><input id="r-pass" type="password" autocomplete="new-password" placeholder="Min 8 characters">
-          <button type="button" class="eye" aria-label="Show password"><svg><use href="#i-eye"/></svg></button></div>
-      </div>
-      <div class="fld">
-        <label for="r-pass2">Confirm:</label>
-        <div class="box"><input id="r-pass2" type="password" autocomplete="new-password" placeholder="Repeat password">
-          <button type="button" class="eye" aria-label="Show password"><svg><use href="#i-eye"/></svg></button></div>
-      </div>
-      <div class="fld">
-        <label for="r-company">Company ID:</label>
-        <div class="box"><input id="r-company" type="text" autocomplete="off" placeholder="From your HR admin"></div>
-      </div>
-      <p id="rerr" class="err" role="alert"></p>
-      <button type="submit" class="go">Create account</button>
-    </form>
-    <p class="reg"><span>Already have an account? </span><a href="#/login">Sign in</a></p>
-  </div>
-  <p class="tag dk">Better HR,<br>Happier team.</p>
-</section>
-
-<!-- APP SHELL -->
-<div class="scrim" id="scrim"></div>
-<aside class="side" id="sidebar" aria-label="Main navigation">
-  <button class="side-close" id="sideClose" type="button" aria-label="Close menu"><svg><use href="#i-close"/></svg></button>
-  <ul class="nav">
-    <li><a href="#/dashboard" data-r="dashboard"><svg><use href="#i-home"/></svg>Dashboard</a></li>
-    <li><a href="#/employee" data-r="employee"><svg><use href="#i-users"/></svg>Employee</a></li>
-    <li><a href="#/payroll" data-r="payroll"><svg><use href="#i-pay"/></svg>Payroll</a></li>
-    <li><a href="#/leave" data-r="leave"><svg><use href="#i-leave"/></svg>Leave</a></li>
-    <li><a href="#/message" data-r="message"><svg><use href="#i-msg"/></svg>Message</a></li>
-    <li><a href="#/report" data-r="report"><svg><use href="#i-rep"/></svg>Report</a></li>
-  </ul>
-  <ul class="nav foot">
-    <li><a href="#/settings" data-r="settings"><svg><use href="#i-set"/></svg>Settings</a></li>
-    <li><a href="#/login" data-logout><svg><use href="#i-out"/></svg>Log out</a></li>
-  </ul>
-</aside>
-
-<div class="app">
-  <header class="top">
-    <button class="menu" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"><svg><use href="#i-menu"/></svg></button>
-    <label class="search"><svg><use href="#i-search"/></svg><input type="search" placeholder="Search" aria-label="Search"></label>
-    <button class="select" type="button">This Month <svg><use href="#i-down"/></svg></button>
-    <button class="bellsm" type="button" aria-label="Notifications"><svg><use href="#i-bell"/></svg></button>
-    <button class="user" type="button"><img src="https://res.cloudinary.com/ia9wwgr3/image/upload/v1790980123/to_be_use_pywucd.jpg" alt=""><span>Ada</span><svg><use href="#i-down"/></svg></button>
-  </header>
-
-  <main id="main" tabindex="-1">
-
-    <!-- DASHBOARD -->
-    <section class="page" id="dashboard" hidden>
-      <div class="dh">
-        <div>
-          <h1><span class="dk">Good morning Ada</span><span class="mb">Good morning, Ada</span></h1>
-          <p><span class="dk">Here is what is happening today,</span><span class="mb">Here’s what’s happening today.</span></p>
-        </div>
-        <button class="bell mb" type="button" aria-label="Notifications"><svg><use href="#i-bell"/></svg></button>
-      </div>
-      <div class="stats">
-        <div class="stat"><span>Total employees</span><b id="statEmp">24</b></div>
-        <div class="stat"><span><span class="dk">Pending leave request</span><span class="mb">Pending leave</span></span><b>3</b></div>
-        <div class="stat"><span><span class="dk">This Month’s Payroll</span><span class="mb">This month payroll</span></span><b class="amt">₦20,480,00</b></div>
-        <div class="stat mb"><span>Open request</span><b>2</b></div>
-      </div>
-
-      <div class="dk">
-        <h2 class="sec">Recent activities</h2>
-        <ul class="act" id="actList">
-          <li><img src="https://res.cloudinary.com/ia9wwgr3/image/upload/v1790980123/to_be_use_pywucd.jpg" alt=""><div class="tx"><strong>New employee added</strong><small>Tunde James was added to the system</small></div><time>30mins ago</time></li>
-          <li><img src="https://res.cloudinary.com/ia9wwgr3/image/upload/v1790980123/to_be_use_pywucd.jpg" alt=""><div class="tx"><strong>Leave Request Submitted</strong><small>Tunde James requested 3days leave</small></div><time>1hr ago</time></li>
-          <li><img src="https://res.cloudinary.com/ia9wwgr3/image/upload/v1790980123/to_be_use_pywucd.jpg" alt=""><div class="tx"><strong>Payroll proceeded</strong><small>May Payments has been processed</small></div><time>A day ago</time></li>
-          <li><img src="https://res.cloudinary.com/ia9wwgr3/image/upload/v1790980123/to_be_use_pywucd.jpg" alt=""><div class="tx"><strong>Leave Request Submitted</strong><small>Tunde James requested 7days leave</small></div><time>A day ago</time></li>
-        </ul>
-      </div>
-
-      <div class="mb">
-        <h2 class="sec">Quick actions</h2>
-        <div class="qas">
-          <button class="qa" type="button" data-go="#/add-employee"><svg class="l"><use href="#i-users"/></svg><span>Add employee</span><svg class="r"><use href="#i-chev"/></svg></button>
-          <button class="qa" type="button" data-msg="Payroll processing started."><svg class="l"><use href="#i-pay"/></svg><span>Process payroll</span><svg class="r"><use href="#i-chev"/></svg></button>
-          <button class="qa" type="button" data-msg="Opening leave requests…"><svg class="l"><use href="#i-users"/></svg><span>View leave request</span><svg class="r"><use href="#i-chev"/></svg></button>
-          <button class="qa" type="button" data-msg="Announcement composer opened."><svg class="l"><use href="#i-users"/></svg><span>Send announcement</span><svg class="r"><use href="#i-chev"/></svg></button>
-        </div>
-      </div>
-    </section>
-
-    <!-- EMPLOYEE LIST -->
-    <section class="page" id="employee" hidden>
-      <div class="head">
-        <button class="back mb" type="button" data-back aria-label="Back"><svg><use href="#i-back"/></svg></button>
-        <h1>Employee</h1>
-        <span class="spacer mb" aria-hidden="true"></span>
-      </div>
-      <div class="etools">
-        <label class="esearch"><svg><use href="#i-search"/></svg><input id="empSearch" type="search" placeholder="Search Employee" aria-label="Search employee"><svg class="flt"><use href="#i-filter"/></svg></label>
-        <a class="add" href="#/add-employee"><span aria-hidden="true">+</span> Add Employee</a>
-      </div>
-      <table class="etable" id="empTable">
-        <thead>
-          <tr><th scope="col">Name</th><th scope="col">Job Title</th><th scope="col">Department</th><th scope="col">Status</th></tr>
-        </thead>
-        <tbody>
-        </tbody>
-      </table>
-      <p class="soon" id="empMsg" role="status">Loading employees…</p>
-      <p class="soon" id="empNone" hidden>No employees match your search.</p>
-    </section>
-
-    <!-- ADD EMPLOYEE -->
-    <section class="page" id="add-employee" hidden>
-      <form id="addForm">
-        <div class="head ahead">
-          <a class="bk" href="#/employee" aria-label="Back to employees"><svg><use href="#i-back"/></svg></a>
-          <h1>Add employee</h1>
-          <span class="spacer mb" aria-hidden="true"></span>
-        </div>
-        <div class="arow">
-          <h2>Employee information</h2>
-          <button type="submit" class="add dark"><span aria-hidden="true">+</span> Add Employee</button>
-        </div>
-        <div class="agrid">
-          <div class="af"><label for="f-name">Full name</label><input id="f-name" name="name" type="text" required autocomplete="off" placeholder="e.g John addo"></div>
-          <div class="af"><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" required autocomplete="off" placeholder="e.g 97853746776"></div>
-          <div class="af"><label for="f-email">Email address</label><input id="f-email" name="email" type="email" required autocomplete="off" placeholder="e.g Johnad543673@gmail.com"></div>
-          <div class="af"><label for="f-id">Employee ID</label><input id="f-id" name="empid" type="text" required autocomplete="off" placeholder="e.g 15435636"></div>
-          <div class="af"><label for="f-job">Job title / Role</label><select id="f-job" name="job" required><option value="" selected disabled>e.g Software engineer</option><option>Software engineer</option><option>Product designer</option><option>QA engineer</option><option>HR officer</option><option>Accountant</option><option>Marketing executive</option><option>Sales executive</option><option>Operations manager</option></select></div>
-          <div class="af"><label for="f-dept">Department</label><select id="f-dept" name="dept" required><option value="" selected disabled>Select department</option><option>IT</option><option>HR</option><option>Finance</option><option>Marketing</option><option>Sales</option><option>Operations</option></select></div>
-          <div class="af"><label for="f-date">Employment start date</label><input id="f-date" name="start" type="date" required></div>
-          <div class="af"><label for="f-type">Employment type</label><select id="f-type" name="type" required><option value="" selected disabled>Select type</option><option>Full-Time</option><option>Part-Time</option><option>Contract</option></select></div>
-        </div>
-        <p class="ferr" id="addErr" role="alert"></p>
-      </form>
-    </section>
-
-    <!-- EMPLOYEE PROFILE -->
-    <section class="page" id="profile" hidden>
-      <div class="head">
-        <button class="back mb" type="button" data-back aria-label="Back"><svg><use href="#i-back"/></svg></button>
-        <h1>Employee Profile</h1>
-        <button class="bell" type="button" aria-label="Notifications"><svg><use href="#i-bell"/></svg></button>
-      </div>
-      <section class="box id-card" aria-label="Employee summary">
-        <div class="avatar" id="pAvatar" aria-hidden="true"></div>
-        <div><h2 id="pName">Loading…</h2><p id="pRole"></p></div>
-      </section>
-      <div class="grid">
-        <section aria-label="Employee details">
-          <div class="tabs dk" role="tablist">
-            <button class="tab" role="tab" id="t-personal" aria-controls="p-personal" aria-selected="true">Personal</button>
-            <button class="tab" role="tab" id="t-employment" aria-controls="p-employment" aria-selected="false" tabindex="-1">Employment</button>
-            <button class="tab" role="tab" id="t-salary" aria-controls="p-salary" aria-selected="false" tabindex="-1">Salary</button>
-          </div>
-          <dl class="box panel" id="p-personal" role="tabpanel" aria-labelledby="t-personal">
-            <div class="field"><dt>Full name</dt><dd data-f="name">—</dd></div>
-            <div class="field"><dt>Email address</dt><dd data-f="email">—</dd></div>
-            <div class="field"><dt>Phone number</dt><dd data-f="phone">—</dd></div>
-            <div class="field"><dt>Employee ID</dt><dd data-f="empid">—</dd></div>
-          </dl>
-          <dl class="box panel" id="p-employment" role="tabpanel" aria-labelledby="t-employment" hidden>
-            <div class="field"><dt>Job title</dt><dd data-f="job">—</dd></div>
-            <div class="field"><dt>Department</dt><dd data-f="dept">—</dd></div>
-            <div class="field"><dt>Employment type</dt><dd data-f="type">—</dd></div>
-            <div class="field"><dt>Start date</dt><dd data-f="start">—</dd></div>
-            <div class="field"><dt>Status</dt><dd data-f="status">—</dd></div>
-          </dl>
-          <dl class="box panel" id="p-salary" role="tabpanel" aria-labelledby="t-salary" hidden>
-            <div class="field"><dt>Pay frequency</dt><dd data-f="freq">—</dd></div>
-            <div class="field"><dt>Bank account</dt><dd>—</dd></div>
-            <div class="field"><dt>Tax ID</dt><dd>—</dd></div>
-            <div class="field"><dt>Latest payslip</dt><dd>—</dd></div>
-          </dl>
-        </section>
-        <aside class="box actions dk" aria-label="Quick actions">
-          <h3>Quick actions</h3>
-          <button class="btn" type="button" data-msg="Opening your latest payslip…">View payslip</button>
-          <button class="btn" type="button" data-msg="Leave request form opened.">Request leave</button>
-          <button class="btn" type="button" data-msg="Contacting HR…">Contact HR</button>
-        </aside>
-      </div>
-      <button class="logout" type="button" data-logout><svg><use href="#i-out"/></svg>Log out</button>
-    </section>
-
-    <!-- PLACEHOLDER for pages not designed yet -->
-    <section class="page" id="soon" hidden>
-      <div class="head">
-        <button class="back mb" type="button" data-back aria-label="Back"><svg><use href="#i-back"/></svg></button>
-        <h1 id="soon-h"></h1>
-        <button class="bell" type="button" aria-label="Notifications"><svg><use href="#i-bell"/></svg></button>
-      </div>
-      <p class="soon"><span id="soon-title"></span> page is coming soon.</p>
-    </section>
-  </main>
-</div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="/script.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/login.js"></script>
 </body>
 </html>
