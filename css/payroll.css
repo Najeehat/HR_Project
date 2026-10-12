@@ -1,0 +1,368 @@
+
+/* Payroll Page */
+
+/* Page Heading */
+
+.head {
+    margin-bottom: 0;
+}
+
+/* Payroll Tools */
+
+.ptools {
+    display: flex;
+    align-items: center;
+    margin: 24px 0 32px;
+}
+
+/* Payroll Button */
+
+.ppill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 190px;
+    height: 40px;
+    padding: 0 28px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    box-shadow: 0 2px 6px rgba(60, 40, 140, 0.3);
+}
+
+/* Payroll Summary Card */
+
+.psum {
+    width: min(460px, 100%);
+    margin: 0 auto 36px;
+    padding: 22px 26px;
+    border-radius: 12px;
+    background: #f8f7fc;
+    box-shadow: 0 3px 10px rgba(60, 40, 140, 0.2);
+}
+
+/* Payroll Summary List */
+
+.psum dl {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Payroll Summary Rows */
+
+.psum div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 13px;
+}
+
+/* Payroll Summary Labels */
+
+.psum dt {
+    font-weight: 400;
+}
+
+/* Payroll Summary Values */
+
+.psum dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+}
+
+/* Net Payroll Total */
+
+.psum .net {
+    margin-top: 6px;
+    padding-top: 16px;
+    border-top: 1px solid #c3bce6;
+    font-weight: 600;
+}
+
+.psum .net dt {
+    font-weight: 500;
+}
+
+/* Payroll Search Bar */
+
+.psearch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 34px;
+    width: min(300px, 100%);
+    padding: 0 12px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(60, 40, 140, 0.15);
+    color: var(--accent);
+    margin: 0 0 28px;
+}
+
+/* Payroll Search Input */
+
+.psearch input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: none;
+    outline: 0;
+    font-size: 12px;
+    color: var(--ink);
+}
+
+/* Search Placeholder */
+
+.psearch input::placeholder {
+    color: #a9a3d3;
+    opacity: 1;
+}
+
+/* Hide Default Search Clear Button */
+
+.psearch input::-webkit-search-cancel-button {
+    display: none;
+}
+
+/* Search Focus Style */
+
+.psearch:focus-within {
+    outline: 3px solid var(--focus);
+}
+
+/* Employee Payroll Table */
+
+.ptable {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    table-layout: fixed;
+}
+
+/* Payroll Table Headings */
+
+.ptable th {
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    padding: 0 8px 6px;
+}
+
+/* Payroll Table Cells */
+
+.ptable td {
+    padding: 10px 8px;
+    text-align: center;
+    font-size: 13px;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(60, 40, 140, 0.18);
+}
+
+/* First Table Cell */
+
+.ptable td:first-child {
+    border-radius: 4px 0 0 4px;
+}
+
+/* Last Table Cell */
+
+.ptable td:last-child {
+    border-radius: 0 4px 4px 0;
+}
+
+/* Employee Name Column */
+
+.ptable th:first-child,
+.ptable td.c-name {
+    text-align: left;
+}
+
+.ptable th:first-child {
+    padding-left: 12px;
+}
+
+.ptable td.c-name {
+    padding-left: 12px;
+}
+
+/* Employee Name Link */
+
+.c-name a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* Employee Name Hover */
+
+.c-name a:hover {
+    color: var(--accent);
+}
+
+/* Payroll Status Labels */
+
+.spill {
+    display: inline-block;
+    min-width: 44px;
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Paid Status */
+
+.spill.paid {
+    background: #b9f3cf;
+    color: #0b6b3f;
+}
+
+/* Unpaid Status */
+
+.spill.unpaid {
+    background: #ffe3a6;
+    color: #9a5a00;
+}
+
+/* Payroll Action Link */
+
+.lnk {
+    background: none;
+    border: 0;
+    padding: 6px 4px;
+    color: var(--accent);
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+}
+
+/* Payroll Action Hover */
+
+.lnk:hover {
+    color: var(--side-on);
+}
+
+/* Disabled Payroll Action */
+
+.lnk:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 700px) {
+
+    /* Payroll Tools */
+
+    .ptools {
+        margin: 16px 0 20px;
+    }
+
+    /* Payroll Button */
+
+    .ppill {
+        flex: 1;
+        min-width: 0;
+    }
+
+    /* Payroll Summary Card */
+
+    .psum {
+        padding: 18px 18px;
+        margin-bottom: 24px;
+    }
+
+    /* Payroll Search Bar */
+
+    .psearch {
+        width: 100%;
+        margin-bottom: 16px;
+    }
+
+    /* Mobile Payroll Table */
+
+    .ptable,
+    .ptable tbody {
+        display: block;
+    }
+
+    /* Hide Table Headings on Mobile */
+
+    .ptable thead {
+        display: none;
+    }
+
+    /* Display Each Employee as a Card */
+
+    .ptable tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "name st"
+            "dep act"
+            "sal act";
+        gap: 4px 12px;
+        padding: 14px 14px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 2px 4px rgba(60, 40, 140, 0.18);
+    }
+
+    /* Mobile Table Cells */
+
+    .ptable td {
+        padding: 0;
+        text-align: left;
+        background: none;
+        box-shadow: none;
+        border-radius: 0 !important;
+    }
+
+    /* Employee Name */
+
+    .ptable td.c-name {
+        grid-area: name;
+        font-size: 15px;
+        font-weight: 500;
+        padding-left: 0;
+    }
+
+    /* Employee Department */
+
+    .ptable td.c-dep {
+        grid-area: dep;
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    /* Employee Salary */
+
+    .ptable td.c-sal {
+        grid-area: sal;
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    /* Payroll Status */
+
+    .ptable td.c-st {
+        grid-area: st;
+        justify-self: end;
+    }
+
+    /* Payroll Action Button */
+
+    .ptable td.c-act {
+        grid-area: act;
+        justify-self: end;
+        align-self: center;
+    }
+}
