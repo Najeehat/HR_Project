@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Payroll Information – Employee Portal</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/payslip.css">
+</head>
+<body data-page="payslip" data-nav="payroll">
+
+<main id="main" tabindex="-1">
+  <div class="head">
+    <h1>Payroll Information</h1>
+    <a class="bk" href="payroll.html" aria-label="Back to payroll"><svg><use href="#i-back"/></svg></a>
+  </div>
+
+  <p class="soon" id="sMsg" role="status">Loading payroll…</p>
+
+  <form class="scard" id="sForm" novalidate hidden>
+    <div class="stop">
+      <div class="sperson">
+        <span class="sphoto" id="sPhoto" aria-hidden="true"></span>
+        <div><h2 id="sName">–</h2><p id="sEmpId">–</p></div>
+      </div>
+      <dl class="smeta">
+        <div><dt>Department:</dt><dd id="sDept">–</dd></div>
+        <div><dt>Salary Type:</dt><dd id="sType">–</dd></div>
+      </dl>
+    </div>
+
+    <div class="smonth">
+      <label for="sMonth">Month:</label>
+      <span class="selw"><select id="sMonth"></select><svg><use href="#i-down"/></svg></span>
+    </div>
+
+    <div class="sgrid">
+      <div class="sf"><label for="fBase">Basic Salary</label><input id="fBase" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="sf"><label for="fDed">Deductions (Pension &amp; insurance)</label><input id="fDed" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="sf"><label for="fExtra">Extras (+)</label><input id="fExtra" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="sf"><label for="fTax">Tax</label><input id="fTax" type="text" inputmode="decimal" autocomplete="off"></div>
+      <div class="sf net"><label for="fNet">Final Take-Home Pay</label><input id="fNet" type="text" readonly tabindex="-1"></div>
+    </div>
+
+    <p class="err" id="sErr" role="alert"></p>
+    <div class="sbtn"><button class="save" id="sSave" type="submit">Save</button></div>
+  </form>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/payslip.js"></script>
+</body>
+</html>
