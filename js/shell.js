@@ -23,7 +23,7 @@
         ['employees', 'Employee', 'employees.html', 'i-users'],
         ['payroll', 'Payroll', 'payroll.html', 'i-pay'],
         ['leave', 'Leave', 'leave.html', 'i-leave'],
-        ['message', 'Message', 'coming-soon.html?page=message', 'i-msg']
+        ['message', 'Message', 'message.html', 'i-msg']
     ];
 
     /* Pages Available in Search */
@@ -73,13 +73,13 @@
         },
         {
             name: 'Message',
-            href: 'coming-soon.html?page=message',
+            href: 'message.html',
             icon: 'i-msg',
             keys: 'message messages chat inbox'
         },
         {
             name: 'Settings',
-            href: 'coming-soon.html?page=settings',
+            href: 'settings.html',
             icon: 'i-set',
             keys: 'settings preferences'
         },
@@ -134,7 +134,7 @@
             '<ul class="nav foot">' +
 
                 '<li>' +
-                    '<a href="coming-soon.html?page=settings"' +
+                    '<a href="settings.html"' +
                     (active === 'settings' ? ' aria-current="page"' : '') +
                     '>' +
                         '<svg><use href="#i-set"/></svg>' +
@@ -236,7 +236,7 @@
                     'Notifications' +
                 '</button>' +
 
-                '<a class="pop-item" href="coming-soon.html?page=settings">' +
+                '<a class="pop-item" href="settings.html">' +
                     '<svg><use href="#i-set"/></svg>' +
                     'Settings' +
                 '</a>' +
