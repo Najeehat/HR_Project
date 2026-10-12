@@ -1,0 +1,175 @@
+
+/* Settings Page */
+
+/*
+    settings.css
+
+    This file styles:
+    - Account Information
+    - Backend Connection
+    - Session and Logout
+*/
+
+/* Page Heading */
+
+.head {
+    margin-bottom: 24px;
+}
+
+/* Settings Card */
+
+.scard {
+    max-width: 720px;
+    margin-bottom: 20px;
+    padding: 20px 26px 22px;
+    border-radius: 14px;
+    background: #f8f7fc;
+    box-shadow: 0 3px 12px rgba(60, 40, 140, 0.2);
+}
+
+/* Settings Card Header */
+
+.shead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+/* Settings Section Title */
+
+.shead h2 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Settings Link */
+
+.slink {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+}
+
+/* Settings Information Rows */
+
+.srows {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Individual Information Row */
+
+.srows div {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 12px 0;
+    border-top: 1px solid #dcd8f0;
+    font-size: 14px;
+}
+
+/* Information Label */
+
+.srows dt {
+    font-weight: 600;
+    flex: none;
+}
+
+/* Information Value */
+
+.srows dd {
+    margin: 0;
+    text-align: right;
+    color: #3d3b4d;
+    overflow-wrap: anywhere;
+}
+
+/* Settings Note */
+
+.snote {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+/* Settings Button */
+
+.sbtn {
+    height: 36px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Settings Button Hover */
+
+.sbtn:hover {
+    filter: brightness(1.1);
+}
+
+/* Disabled Settings Button */
+
+.sbtn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* Logout Button */
+
+.sbtn.danger {
+    background: #d93a49;
+}
+
+/* Successful Backend Connection */
+
+#connState.ok {
+    color: #0b6b3f;
+    font-size: 14px;
+    text-align: right;
+    font-weight: 600;
+}
+
+/* Failed Backend Connection */
+
+#connState.bad {
+    color: var(--err);
+    font-weight: 600;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 700px) {
+
+    /* Settings Card */
+
+    .scard {
+        padding: 16px 16px 18px;
+    }
+
+    /* Information Rows */
+
+    .srows div {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    /* Information Values */
+
+    .srows dd {
+        text-align: left;
+    }
+
+    /* Connection Status */
+
+    #connState.ok {
+        text-align: left;
+    }
+}
