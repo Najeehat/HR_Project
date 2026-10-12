@@ -21,7 +21,7 @@
     var MENU = [
         ['dashboard', 'Dashboard', 'dashboard.html', 'i-home'],
         ['employees', 'Employee', 'employees.html', 'i-users'],
-        ['payroll', 'Payroll', 'coming-soon.html?page=payroll', 'i-pay'],
+        ['payroll', 'Payroll', 'payroll.html', 'i-pay'],
         ['leave', 'Leave', 'leave.html', 'i-leave'],
         ['message', 'Message', 'coming-soon.html?page=message', 'i-msg']
     ];
@@ -61,7 +61,7 @@
         },
         {
             name: 'Payroll',
-            href: 'coming-soon.html?page=payroll',
+            href: 'payroll.html',
             icon: 'i-pay',
             keys: 'payroll salary pay payslip'
         },
