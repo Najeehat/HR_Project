@@ -1,0 +1,311 @@
+
+/* Payslip Page */
+
+/* Page Heading */
+
+.head {
+    margin-bottom: 20px;
+}
+
+/* Back Button */
+
+.bk {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+/* Payslip Card */
+
+.scard {
+    max-width: 900px;
+    padding: 24px 28px 28px;
+    border-radius: 14px;
+    background: #f8f7fc;
+    box-shadow: 0 3px 12px rgba(60, 40, 140, 0.2);
+}
+
+/* Employee Information Section */
+
+.stop {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+/* Employee Profile */
+
+.sperson {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+/* Employee Profile Picture */
+
+.sphoto {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 24px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex: none;
+}
+
+/* Employee Profile Image */
+
+.sphoto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Employee Name */
+
+.sperson h2 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Employee Role or Department */
+
+.sperson p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+/* Employee Payroll Information */
+
+.smeta {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 200px;
+}
+
+/* Payroll Information Rows */
+
+.smeta div {
+    display: flex;
+    gap: 28px;
+    font-size: 14px;
+}
+
+/* Payroll Information Labels */
+
+.smeta dt {
+    font-weight: 600;
+    min-width: 100px;
+}
+
+/* Payroll Information Values */
+
+.smeta dd {
+    margin: 0;
+}
+
+/* Payroll Month Selection */
+
+.smonth {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 26px 0 22px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Month Dropdown Container */
+
+.selw {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Month Dropdown */
+
+.selw select {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 28px;
+    padding: 0 30px 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: #c3bce6;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+/* Month Dropdown Arrow */
+
+.selw svg {
+    position: absolute;
+    right: 10px;
+    pointer-events: none;
+    font-size: 12px;
+}
+
+/* Salary Information Grid */
+
+.sgrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px 28px;
+}
+
+/* Salary Form Labels */
+
+.sf label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+/* Salary Input Fields */
+
+.sf input {
+    width: 100%;
+    height: 32px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 4px;
+    background: #c3bce6;
+    font-size: 13px;
+    color: var(--ink);
+}
+
+/* Salary Input Focus */
+
+.sf input:focus {
+    outline: 3px solid var(--focus);
+}
+
+/* Read-Only Salary Fields */
+
+.sf input[readonly] {
+    cursor: default;
+}
+
+/* Net Salary Field */
+
+.sf.net {
+    grid-column: 3;
+    margin-top: 20px;
+}
+
+/* Save Button Container */
+
+.sbtn {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 28px;
+}
+
+/* Save Button */
+
+.save {
+    height: 36px;
+    min-width: 112px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Save Button Hover */
+
+.save:hover {
+    filter: brightness(1.1);
+}
+
+/* Disabled Save Button */
+
+.save:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* Payslip Error Message */
+
+#sErr {
+    text-align: right;
+    margin-top: 14px;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 700px) {
+
+    /* Payslip Card */
+
+    .scard {
+        padding: 18px 16px 22px;
+    }
+
+    /* Employee Information Section */
+
+    .stop {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    /* Payroll Information */
+
+    .smeta {
+        gap: 12px;
+        min-width: 0;
+    }
+
+    /* Salary Information Grid */
+
+    .sgrid {
+        grid-template-columns: 1fr 1fr;
+        gap: 18px 14px;
+    }
+
+    /* Net Salary Field */
+
+    .sf.net {
+        grid-column: 1 / -1;
+        margin-top: 6px;
+    }
+
+    /* Mobile Save Button */
+
+    .sbtn .save {
+        width: 100%;
+    }
+}
+
+/* Small Mobile Screens */
+
+@media (max-width: 420px) {
+
+    /* Salary Information Grid */
+
+    .sgrid {
+        grid-template-columns: 1fr;
+    }
+}
