@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>Settings – Employee Portal</title>
+<title>Settings </title>
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/layout.css">
 <link rel="stylesheet" href="css/settings.css">
@@ -29,29 +29,24 @@
     </dl>
   </section>
 
-  <section class="scard" aria-labelledby="h-conn">
-    <div class="shead">
-      <h2 id="h-conn">Connection</h2>
-      <button class="sbtn" id="testBtn" type="button">Test connection</button>
-    </div>
-    <dl class="srows">
-      <div><dt>Server address</dt><dd id="apiUrl">–</dd></div>
-      <div><dt>Status</dt><dd id="connState" role="status">Not tested yet</dd></div>
-    </dl>
-    <p class="snote">The server sleeps when nobody uses it. The first test after a break can take about a minute.</p>
+  <section class="scard" aria-labelledby="h-look">
+    <div class="shead"><h2 id="h-look">Appearance</h2></div>
+
+    <fieldset class="opt-group">
+      <legend>Theme</legend>
+      <div class="seg" role="radiogroup">
+        <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+        <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+      </div>
+    </fieldset>
+
   </section>
 
-  <section class="scard" aria-labelledby="h-sess">
-    <div class="shead">
-      <h2 id="h-sess">Session</h2>
-      <button class="sbtn danger" id="outBtn" type="button">Log out</button>
-    </div>
-    <p class="snote">You stay signed in on this browser tab until you log out or close it.</p>
-  </section>
 </main>
 
 <script src="js/config.js"></script>
 <script src="js/app.js"></script>
+<script src="js/prefs.js"></script>
 <script src="js/shell.js"></script>
 <script src="js/settings.js"></script>
 </body>
