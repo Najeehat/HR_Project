@@ -1,0 +1,182 @@
+
+/* Help Page */
+
+/*
+    help.css
+
+    This file styles:
+    - Help Page Heading
+    - Help Cards
+    - Quick Links
+    - Frequently Asked Questions (FAQ)
+    - Help Buttons
+    - Mobile Responsive Design
+*/
+
+/* Page Heading */
+
+.head {
+    margin-bottom: 24px;
+}
+
+/* Help Card */
+
+.hcard {
+    max-width: 720px;
+    margin-bottom: 20px;
+    padding: 20px 26px 22px;
+    border-radius: 14px;
+    background: #f8f7fc;
+    box-shadow: 0 3px 12px rgba(60, 40, 140, 0.2);
+}
+
+/* Help Card Title */
+
+.hcard h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+/* Help Note */
+
+.hnote {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 14px;
+}
+
+/* Quick Help Links */
+
+/* Links Container */
+
+.hlinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Remove Link Underlines */
+
+.hlinks a,
+.hbtn {
+    text-decoration: none;
+}
+
+/* Quick Link Buttons */
+
+.hlinks a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 20px;
+    border-radius: 999px;
+    border: 1.5px solid var(--accent);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--accent);
+}
+
+/* Quick Link Hover */
+
+.hlinks a:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* Frequently Asked Questions (FAQ) */
+
+/* FAQ Item */
+
+details {
+    border-top: 1px solid #dcd8f0;
+}
+
+/* Last FAQ Item */
+
+details:last-child {
+    border-bottom: 1px solid #dcd8f0;
+}
+
+/* FAQ Question */
+
+summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+/* Hide Default FAQ Arrow */
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+/* FAQ Expand Icon */
+
+summary::after {
+    content: "+";
+    flex: none;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--accent);
+}
+
+/* FAQ Collapse Icon */
+
+details[open] summary::after {
+    content: "–";
+}
+
+/* FAQ Keyboard Focus */
+
+summary:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
+/* FAQ Answer */
+
+details p {
+    padding: 0 0 16px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #3d3b4d;
+}
+
+/* Help Button */
+
+.hbtn {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 20px;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Help Button Hover */
+
+.hbtn:hover {
+    filter: brightness(1.1);
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 700px) {
+
+    /* Help Card on Mobile */
+
+    .hcard {
+        padding: 16px 16px 18px;
+    }
+}
