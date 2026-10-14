@@ -124,7 +124,7 @@
         },
         {
             name: 'Help & support',
-            href: 'coming-soon.html?page=help',
+            href: 'help.html',
             icon: 'i-help',
             keys: 'help support contact'
         }
@@ -280,7 +280,7 @@
                     'Settings' +
                 '</a>' +
 
-                '<a class="pop-item" href="coming-soon.html?page=help">' +
+                '<a class="pop-item" href="help.html">' +
                     '<svg><use href="#i-help"/></svg>' +
                     'Help &amp; support' +
                 '</a>' +
