@@ -1,0 +1,331 @@
+
+/* Dark Theme */
+
+/*
+    theme-dark.css
+
+    This file:
+    - Applies dark colors to the HR Portal.
+    - Styles cards, buttons, inputs, and tables.
+    - Updates text and background colors.
+    - Is loaded by prefs.js when Dark mode is selected.
+*/
+
+/* Dark Theme Color Variables */
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg: #14122b;
+    --tile: #2d2a55;
+    --pill: #221f45;
+    --ink: #efedfb;
+    --muted: #b5b0d8;
+    --avatar: #6f6a96;
+
+    --accent: #7b6dde;
+    --side: #2a2159;
+    --side-on: #1b1440;
+    --focus: #7fb0ff;
+    --err: #ff6b7a;
+}
+
+/* Dark Theme Body */
+
+html[data-theme="dark"] body {
+    background: var(--bg);
+    color: var(--ink);
+}
+
+/* Cards and Panels */
+
+/* Main Cards and White Background Elements */
+
+html[data-theme="dark"] :is(
+    .scard,
+    .psum,
+    .pcard,
+    .acard,
+    .rcard,
+    .pop,
+    .dlg,
+    .mform textarea,
+    .ptable td,
+    .search,
+    .psearch,
+    .esearch,
+    .viewbtn,
+    .lpill2,
+    .stat2
+) {
+    background: #1f1c3d;
+    color: var(--ink);
+}
+
+/* Profile Cards */
+
+html[data-theme="dark"] :is(.pc) {
+    background: #262248;
+}
+
+/* Search Bars */
+
+html[data-theme="dark"] :is(
+    .search,
+    .psearch,
+    .esearch
+) {
+    color: #c9c5ea;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Search Input Text */
+
+html[data-theme="dark"] :is(
+    .search input,
+    .psearch input,
+    .esearch input
+) {
+    color: var(--ink);
+}
+
+/* Search Input Placeholders */
+
+html[data-theme="dark"] :is(
+    .search input,
+    .psearch input,
+    .esearch input
+)::placeholder {
+    color: #9a95c4;
+}
+
+/* Card Shadows */
+
+html[data-theme="dark"] :is(
+    .scard,
+    .psum,
+    .pcard,
+    .acard,
+    .rcard,
+    .ptable td,
+    .pop
+) {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* Buttons and Tabs */
+
+/* Light Buttons and Tab Backgrounds */
+
+html[data-theme="dark"] :is(
+    .ptab,
+    .deact,
+    .dlg-cancel,
+    .iconbtn:hover,
+    .pw-box code
+) {
+    background: #2d2a55;
+    color: var(--ink);
+}
+
+/* Selected Profile Tab */
+
+html[data-theme="dark"] .ptab[aria-selected="true"] {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* Dropdown and Option Hover */
+
+html[data-theme="dark"] .pop-item:hover,
+html[data-theme="dark"] .opt:hover,
+html[data-theme="dark"] .opt.on {
+    background: #2d2a55;
+}
+
+/* Form Inputs */
+
+/* Salary and Employee Form Fields */
+
+html[data-theme="dark"] :is(
+    .sf input,
+    .selw select,
+    .rbox,
+    .af input,
+    .af select
+) {
+    background-color: #3a3570;
+    color: var(--ink);
+}
+
+/* Employee Form Dropdown Arrow */
+
+html[data-theme="dark"] .af select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23efedfb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* Announcement Placeholder */
+
+html[data-theme="dark"] :is(
+    .mform textarea
+)::placeholder {
+    color: #cfcbee;
+}
+
+/* Leave Comment Field */
+
+html[data-theme="dark"] #lvComment {
+    background: #1f1c3d;
+    color: var(--ink);
+    border-color: #3a3570;
+}
+
+/* Text Colors */
+
+/* Headings and Sender Names */
+
+html[data-theme="dark"] :is(
+    .mtab,
+    .m-from,
+    .sperson h2
+) {
+    color: var(--ink);
+}
+
+/* Selected Message Tab */
+
+html[data-theme="dark"] .mtab[aria-selected="true"] {
+    color: #b9aefc;
+}
+
+/* Account and Profile Information Values */
+
+html[data-theme="dark"] :is(
+    .srows dd,
+    .dl dd,
+    .pc dd
+) {
+    color: #cfcbee;
+}
+
+/* Secondary Message and Employee Text */
+
+html[data-theme="dark"] :is(
+    .m-text,
+    .m-time,
+    .sperson p
+) {
+    color: #a9a5c9;
+}
+
+/* Employee Name Links */
+
+html[data-theme="dark"] :is(
+    .c-name a
+) {
+    color: var(--ink);
+}
+
+/* Settings and Action Links */
+
+html[data-theme="dark"] :is(
+    .slink,
+    .lnk
+) {
+    color: #b9aefc;
+}
+
+/* Back Button */
+
+html[data-theme="dark"] .bk {
+    color: var(--ink);
+}
+
+/* Borders and Divider Lines */
+
+/* Settings and Dropdown Dividers */
+
+html[data-theme="dark"] :is(
+    .srows div,
+    .who,
+    .pop-item.sep,
+    .opt-all
+) {
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Payroll Summary Divider */
+
+html[data-theme="dark"] :is(
+    .psum .net
+) {
+    border-color: #3a3570;
+}
+
+/* Leave and Employee Table Borders */
+
+html[data-theme="dark"] :is(
+    .lrow,
+    .htable tr
+) {
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Tables and Lists */
+
+/* Table Text Colors */
+
+html[data-theme="dark"] :is(
+    .etable,
+    .htable,
+    .llist,
+    .mlist
+) {
+    color: var(--ink);
+}
+
+/* Highlighted Table Row */
+
+html[data-theme="dark"] .htable tr.hl {
+    background: rgba(123, 109, 222, 0.2);
+}
+
+/* Employee Profile Page */
+
+/* Profile Headings and Labels */
+
+html[data-theme="dark"] :is(
+    .prow h2,
+    .m b,
+    .m span,
+    .pc h3,
+    .r dt
+) {
+    color: var(--ink);
+}
+
+/* Profile Information Values */
+
+html[data-theme="dark"] .r dd {
+    color: #cfcbee;
+}
+
+/* Employee Form Input Placeholders */
+
+html[data-theme="dark"] :is(
+    .af input::placeholder
+) {
+    color: #a9a5c9;
+}
+
+/* Empty Employee Form Dropdown */
+
+html[data-theme="dark"] .af select.empty {
+    color: #a9a5c9;
+}
+
+/* Profile Information Action */
+
+html[data-theme="dark"] .act.info {
+    color: #a9a5c9;
+}
