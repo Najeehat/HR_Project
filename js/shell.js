@@ -12,6 +12,25 @@
 
     if (!HR.requireLogin()) return;
     
+    /* Load Theme Preferences */
+
+    /* Check If Preferences Are Already Loaded */
+
+    if (!window.HR_PREFS) {
+
+        /* Create a Script Element */
+
+        var ps = document.createElement('script');
+
+        /* Set the Preferences JavaScript File Path */
+
+        ps.src = 'js/prefs.js';
+
+        /* Add the Script to the Page */
+
+        document.head.appendChild(ps);
+    }
+
     /* Load Brand JavaScript */
 
     /* Check If Brand Is Already Loaded */
