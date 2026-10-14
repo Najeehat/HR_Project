@@ -11,6 +11,26 @@
     /* Check Login Status */
 
     if (!HR.requireLogin()) return;
+    
+    /* Load Brand JavaScript */
+
+    /* Check If Brand Is Already Loaded */
+
+    if (!window.HR_BRAND) {
+
+        /* Create a Script Element */
+
+        var bs = document.createElement('script');
+
+        /* Set the Brand JavaScript File Path */
+
+        bs.src = 'js/brand.js';
+
+        /* Add the Script to the Page */
+
+        document.head.appendChild(bs);
+    }
+
 
     /* Get Current User */
 
