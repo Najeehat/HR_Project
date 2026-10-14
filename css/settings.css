@@ -144,6 +144,82 @@
     font-weight: 600;
 }
 
+
+/* Light / Dark Theme Choice */
+
+/* Theme Options Group */
+
+.opt-group {
+    border: 0;
+    margin: 0 0 18px;
+    padding: 0;
+}
+
+/* Theme Options Title */
+
+.opt-group legend {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0;
+    margin-bottom: 10px;
+}
+
+/* Theme Options Container */
+
+.seg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Theme Option Label */
+
+.seg label {
+    position: relative;
+    cursor: pointer;
+}
+
+/* Theme Radio Input */
+
+.seg input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+/* Theme Option Button */
+
+.seg span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 20px;
+    border-radius: 999px;
+    border: 1.5px solid var(--accent);
+    background: transparent;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+}
+
+/* Selected Theme Option */
+
+.seg input:checked + span {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* Keyboard Focus Style */
+
+.seg input:focus-visible + span {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
+
 /* Mobile Responsive Design */
 
 @media (max-width: 700px) {
