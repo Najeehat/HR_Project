@@ -329,3 +329,38 @@ html[data-theme="dark"] .af select.empty {
 html[data-theme="dark"] .act.info {
     color: #a9a5c9;
 }
+
+
+/* Help Page Dark Theme */
+
+/* Help Card */
+
+html[data-theme="dark"] .hcard {
+    background: #1f1c3d;
+    color: var(--ink);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* FAQ Borders */
+
+html[data-theme="dark"] details {
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* FAQ Answer Text */
+
+html[data-theme="dark"] details p {
+    color: #cfcbee;
+}
+
+/* Help Quick Links */
+
+html[data-theme="dark"] .hlinks a {
+    color: #b9aefc;
+}
+
+/* Help Quick Links Hover */
+
+html[data-theme="dark"] .hlinks a:hover {
+    color: #fff;
+}
