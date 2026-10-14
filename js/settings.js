@@ -1,172 +1,49 @@
 
-/* Settings Page */
-
-/*
-    GET /api/users/me
-
-    Get account information:
-    - Name
-    - Email
-    - Role
-    - Company
-
-    Also tests the connection to the backend.
+/* Settings Page
+   GET /api/users/me  ->  account details
+   The Light / Dark choice is saved in this browser by prefs.js 
 */
 
 (function () {
 
-    /* Get Shared Functions */
+  var HR = window.HR;
+  var $ = HR.$;
+  var $$ = HR.$$;
 
-    var HR = window.HR;
-    var $ = HR.$;
-    var CFG = window.HR_CONFIG;
+  /* Stop if not logged in */
+  if (!HR.getToken()) return;
 
-    /* Check Login Status */
+  /* Show a dash if a value is missing */
+  function set(sel, v) {
+    $(sel).textContent = (v === undefined || v === null || v === '') ? '—' : v;
+  }
 
-    if (!HR.getToken()) return;
+  /* Account: show what we already know, then the real values from the backend */
+  var u = HR.user();
+  set('#aName', u.name);
+  set('#aEmail', u.email);
+  set('#aRole', u.role);
+  set('#aCompany', u.companyId);
 
-    /* Display Account Information */
+  HR.me().then(function (d) {
+    set('#aName', d.name);
+    set('#aEmail', d.email || u.email);
+    set('#aRole', d.role || u.role);
+    set('#aCompany', d.companyId || u.companyId);
+  }).catch(function () {
+    /* keep what we already show */
+  });
 
-    function set(sel, v) {
-
-        /* Show a Dash If Value Is Missing */
-
-        $(sel).textContent = (
-            v === undefined ||
-            v === null ||
-            v === ''
-        )
-            ? '—'
-            : v;
-    }
-
-    /* Account Information Section */
-
-    /* Get Current Logged-In User */
-
-    var u = HR.user();
-
-    /* Display Available User Information */
-
-    set('#aName', u.name);
-
-    set('#aEmail', u.email);
-
-    set('#aRole', u.role);
-
-    set('#aCompany', u.companyId);
-
-    /* Load Updated Account Information from Backend */
-
-    HR.me()
-
-    .then(function (d) {
-
-        /* Display User Name */
-
-        set('#aName', d.name);
-
-        /* Display Email Address */
-
-        set('#aEmail', d.email || u.email);
-
-        /* Display User Role */
-
-        set('#aRole', d.role || u.role);
-
-        /* Display Company ID */
-
-        set(
-            '#aCompany',
-            d.companyId || u.companyId
-        );
-    })
-
-    /* Keep Existing Information If Request Fails */
-
-    .catch(function () {
-
-        /* No Changes Needed */
+  /* Appearance: show the saved choice, and save a new one as soon as it is picked */
+  var prefs = window.HR_PREFS;
+  if (prefs) {
+    var saved = prefs.get();
+    $$('input[name="theme"]').forEach(function (r) {
+      r.checked = (saved.theme === r.value);
+      r.addEventListener('change', function () {
+        if (r.checked) prefs.set('theme', r.value);
+      });
     });
-
-    /* Backend Connection Test */
-
-    /* Display Backend API Address */
-
-    set('#apiUrl', CFG.API_BASE);
-
-    /* Get Connection Test Elements */
-
-    var btn = $('#testBtn');
-
-    var state = $('#connState');
-
-    /* Handle Test Connection Button */
-
-    btn.addEventListener('click', function () {
-
-        /* Disable Button During Test */
-
-        btn.disabled = true;
-
-        /* Reset Connection Status */
-
-        state.className = '';
-
-        state.textContent = 'Testing…';
-
-        /* Record Test Start Time */
-
-        var t0 = Date.now();
-
-        /* Send Request to Backend */
-
-        HR.api(CFG.ME_PATH)
-
-        /* Handle Successful Connection */
-
-        .then(function () {
-
-            /* Set Success Style */
-
-            state.className = 'ok';
-
-            /* Display Connection Time */
-
-            state.textContent =
-                'Connected (' +
-                (Date.now() - t0) +
-                ' ms)';
-        })
-
-        /* Handle Connection Error */
-
-        .catch(function (err) {
-
-            /* Set Error Style */
-
-            state.className = 'bad';
-
-            /* Display Error Message */
-
-            state.textContent = err.message;
-        })
-
-        /* Enable Test Button Again */
-
-        .then(function () {
-
-            btn.disabled = false;
-        });
-    });
-
-    /* Session Section */
-
-    /* Log Out Button */
-
-    $('#outBtn').addEventListener('click', function () {
-
-        HR.logout();
-    });
+  }
 
 })();
