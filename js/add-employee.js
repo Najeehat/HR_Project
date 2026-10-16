@@ -164,6 +164,8 @@
 
         if (salary !== null) {
             payload.baseSalary = salary;
+            payload.salary = salary;
+            payload.amount = salary;
             payload.paymentFrequency = 'Monthly';
         }
 
