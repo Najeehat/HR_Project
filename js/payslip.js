@@ -1,4 +1,3 @@
-
 /* Payslip Page */
 
 /*
@@ -192,7 +191,7 @@ function periodOf(p) {
             ).toLocaleDateString('en-US', {
                 month: 'long'
             })
-            : (per || '—');
+            : (per || 'This month');
     }
 
     /* Calculate Net Salary */
