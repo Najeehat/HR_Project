@@ -101,16 +101,26 @@
     /* Get Current Payroll Records */
 
     /*
-        The current payroll is determined by
-        the pay period of the newest record.
+        Show every employee once, using their
+        newest payroll record. The period shown
+        at the top is the newest one found.
     */
 
     function currentRows(all) {
 
+        var latest = {};
         var best = '';
         var bestAt = -1;
 
         all.forEach(function (p) {
+
+            /* Get Employee ID */
+
+            var emp = p.employee && p.employee._id
+                ? p.employee._id
+                : p.employee;
+
+            var key = emp || p._id;
 
             /* Get Payroll Creation Date */
 
@@ -118,24 +128,25 @@
                 p.createdAt || 0
             ).getTime() || 0;
 
+            /* Keep Newest Record For Each Employee */
+
+            if (!latest[key] || t >= latest[key].t) {
+                latest[key] = { t: t, p: p };
+            }
+
             /* Find Newest Payroll Period */
 
-            if (
-                t > bestAt ||
-                (t === bestAt && periodOf(p) > best)
-            ) {
+            if (t > bestAt) {
                 bestAt = t;
                 best = periodOf(p);
             }
         });
 
-        /* Return Payroll Records for Selected Period */
-
         return {
             period: best,
 
-            list: all.filter(function (p) {
-                return periodOf(p) === best;
+            list: Object.keys(latest).map(function (k) {
+                return latest[k].p;
             })
         };
     }
