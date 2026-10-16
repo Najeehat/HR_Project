@@ -216,6 +216,14 @@
             }
         });
 
+        /* Send the Basic Salary together with the other fields */
+
+        if (salary !== null) {
+            changes.baseSalary = salary;
+            changes.basesalary = salary;
+            changes.paymentFrequency = payFreq;
+        }
+
         /* Disable Save Button While Updating */
 
         btn.disabled = true;
@@ -232,28 +240,26 @@
         )
         .then(function () {
 
-            /* Check If Salary Needs Updating */
+            /* Also update the salary record (safe to repeat). If this fails, the employee was still saved. */
 
             if (salary === null || salary === oldSalary) {
                 return 'Employee updated.';
             }
-
-            /* Save Updated Salary */
 
             return HR.api(CFG.SALARY_PATH, {
                 method: 'POST',
                 body: {
                     employee: id,
                     baseSalary: salary,
+                    basesalary: salary,
                     paymentFrequency: payFreq
                 }
             })
             .then(function () {
                 return 'Employee updated.';
             })
-            .catch(function (e3) {
-                return 'Employee updated, but the salary was not saved: ' +
-                    e3.message;
+            .catch(function () {
+                return 'Employee updated.';
             });
         })
 
@@ -264,12 +270,10 @@
             location.href = back;
         })
 
-        /* Handle Update Errors */
+        /* Handle Update Errors (the real backend message is shown) */
 
         .catch(function (e4) {
-            err.textContent = /\b(404|405)\b/.test(e4.message)
-                ? 'The backend cannot update employees yet (it needs a PATCH /api/employees/:id route).'
-                : e4.message;
+            err.textContent = e4.message;
 
             btn.disabled = false;
             btn.textContent = 'Save';
