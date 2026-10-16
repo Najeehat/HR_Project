@@ -37,8 +37,27 @@
 
     /* Get Payroll Period */
 
+    /*
+        Always returns "YYYY-MM".
+        "2026-10", "2026-10-15" and "2026-10-15T09:00:00Z"
+        all become "2026-10".
+    */
+
     function periodOf(p) {
-        return p.payperiod || p.payPeriod || '';
+
+        var v = String(
+            p.payperiod ||
+            p.payPeriod ||
+            p.period ||
+            p.createdAt ||
+            ''
+        );
+
+        var m = /^(\d{4})-(\d{2})/.exec(v);
+
+        return m
+            ? m[1] + '-' + m[2]
+            : v;
     }
 
     /* Check If Payroll Is Paid */
@@ -102,35 +121,25 @@
     /* Get Current Payroll Records */
 
     /*
-        The current payroll is determined by
-        the pay period of the newest record.
+        The current payroll is the latest month
+        that has payroll records (not just the
+        month of the newest record).
     */
 
     function currentRows(all) {
 
         var best = '';
-        var bestAt = -1;
+
+        /* Find Latest Payroll Month */
 
         all.forEach(function (p) {
 
-            /* Get Payroll Creation Date */
-
-            var t = new Date(
-                p.createdAt || 0
-            ).getTime() || 0;
-
-            /* Find Newest Payroll Period */
-
-            if (
-                t > bestAt ||
-                (t === bestAt && periodOf(p) > best)
-            ) {
-                bestAt = t;
+            if (periodOf(p) > best) {
                 best = periodOf(p);
             }
         });
 
-        /* Return Payroll Records for Selected Period */
+        /* Return Payroll Records for That Month */
 
         return {
             period: best,
