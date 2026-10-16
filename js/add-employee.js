@@ -1,4 +1,3 @@
-
 /* Add Employee Page */
 
 (function () {
@@ -115,6 +114,78 @@
         location.href = 'employees.html';
     });
 
+    /* Salary record + this month's payroll for a new employee.
+       Returns a short report to show in the password box. */
+
+    function saveSalaryAndPayroll(newId, salary) {
+        var d = new Date();
+        var per = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+        var notes = [];
+
+        /* Step 1: Make sure the salary record exists */
+
+        return HR.api(CFG.SALARY_PATH, {
+            method: 'POST',
+            body: {
+                employee: newId,
+                baseSalary: salary,
+                basesalary: salary,
+                paymentFrequency: 'Monthly'
+            }
+        })
+        .catch(function (e2) {
+            notes.push('Salary was not saved: ' + e2.message);
+        })
+
+        /* Step 2: Create this month's payroll for the new employee */
+
+        .then(function () {
+            return HR.api(CFG.PAYROLL_PATH + '/generate', {
+                method: 'POST',
+                body: {
+                    employee: newId,
+                    payPeriod: per,
+                    payperiod: per
+                }
+            })
+            .catch(function (e4) {
+                notes.push('Payroll was not generated: ' + e4.message);
+            });
+        })
+
+        /* Step 3: Check what the backend now has, so we can see what worked */
+
+        .then(function () {
+            var salaryCheck = HR.api(CFG.SALARY_PATH + '/' + encodeURIComponent(newId))
+                .then(function (r) {
+                    var s = r.data || r;
+                    return (s && s.baseSalary !== undefined) ? 'Salary found: ' + s.baseSalary : 'Salary check: no salary found for this employee';
+                })
+                .catch(function (e) {
+                    return 'Salary check failed: ' + e.message;
+                });
+
+            var payrollCheck = HR.api(CFG.PAYROLL_PATH)
+                .then(function (r) {
+                    var n = (r.data || []).filter(function (p) {
+                        var e = p.employee;
+                        return ((e && (e._id || e.id)) || e) === newId;
+                    }).length;
+
+                    return 'Payroll records for this employee: ' + n;
+                })
+                .catch(function (e) {
+                    return 'Payroll check failed: ' + e.message;
+                });
+
+            return Promise.all([salaryCheck, payrollCheck]);
+        })
+
+        .then(function (checks) {
+            return notes.concat(checks).join('  |  ');
+        });
+    }
+
     /* Add Employee Form */
 
     form.addEventListener('submit', function (e) {
@@ -164,6 +235,7 @@
 
         if (salary !== null) {
             payload.baseSalary = salary;
+            payload.basesalary = salary;
             payload.salary = salary;
             payload.amount = salary;
             payload.paymentFrequency = 'Monthly';
@@ -190,29 +262,35 @@
         })
         .then(function (res) {
 
-            /* Check If Salary Was Saved */
+            /* No salary typed: nothing more to do */
 
-            if (salary === null || /salary/i.test(res.message || '')) {
+            if (salary === null) {
                 return '';
             }
 
-            /* Save Salary Separately If Needed */
+            /* Find the id of the new employee (the backend may name it differently) */
 
-            var newId = res.data && (res.data.id || res.data._id);
+            var dd = res.data || {};
 
-            return HR.api(CFG.SALARY_PATH, {
-                method: 'POST',
-                body: {
-                    employee: newId,
-                    baseSalary: salary,
-                    paymentFrequency: 'Monthly'
+            var newId = dd.id || dd._id ||
+                (dd.employee && (dd.employee._id || dd.employee.id)) ||
+                (dd.user && (dd.user._id || dd.user.id)) ||
+                res._id || res.id;
+
+            var getId = newId ? Promise.resolve(newId) : HR.api(CFG.EMPLOYEES_PATH).then(function (r) {
+                var hit = (r.data || []).filter(function (x) {
+                    return String(x.email || '').toLowerCase() === v('email').toLowerCase();
+                })[0];
+
+                return hit && (hit._id || hit.id);
+            });
+
+            return getId.then(function (id) {
+                if (!id) {
+                    return 'The employee was added, but the new employee id was not found, so the salary and payroll were not saved.';
                 }
-            })
-            .then(function () {
-                return '';
-            })
-            .catch(function (e2) {
-                return 'The employee was added, but the salary was not saved: ' + e2.message;
+
+                return saveSalaryAndPayroll(id, salary);
             });
         })
 
