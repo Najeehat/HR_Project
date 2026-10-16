@@ -67,8 +67,10 @@
     /* Get Payroll Period */
 
     function periodOf(p) {
-        return p.payperiod || p.payPeriod || '';
-    }
+        var v = p.payperiod || p.payPeriod || p.period || p.month || p.payrollPeriod || p.paymentDate || p.createdAt || '';
+        var d = /^(\d{4})-(\d{2})/.exec(String(v));
+        return d ? d[1] + '-' + d[2] : String(v);
+     }
 
     /* Get Employee or Payroll ID */
 
