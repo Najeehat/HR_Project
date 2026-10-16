@@ -1,3 +1,4 @@
+
 /* Payslip Page */
 
 /*
@@ -65,61 +66,9 @@
 
     /* Get Payroll Period */
 
-    
-function periodOf(p) {
-  // Check the possible field names for the payroll period.
-  var v =
-    p.payperiod ||
-    p.payPeriod ||
-    p.period ||
-    p.month ||
-    p.payrollPeriod ||
-    p.paymentDate ||
-    p.createdAt ||
-    "";
-
-  // If no period was found, search for other possible field names.
-  if (!v) {
-    Object.keys(p).some(function (k) {
-      if (
-        /period|month|date|createdat|updatedat/i.test(k) &&
-        typeof p[k] === "string" &&
-        p[k]
-      ) {
-        v = p[k];
-        return true;
-      }
-
-      return false;
-    });
-  }
-
-  // Convert the value to a string.
-  var s = String(v);
-
-  // Check if the value starts with YYYY-MM.
-  var d = /^(\d{4})-(\d{2})/.exec(s);
-
-  if (d) {
-    return d[1] + "-" + d[2];
-  }
-
-  // Try converting other date formats.
-  // Examples: "October 2026" or "Oct 2026".
-  var t = s ? new Date(s) : null;
-
-  if (t && !isNaN(t)) {
-    return (
-      t.getFullYear() +
-      "-" +
-      ("0" + (t.getMonth() + 1)).slice(-2)
-    );
-  }
-
-  // Return the original value if it cannot be converted.
-  return s;
-}
-
+    function periodOf(p) {
+        return p.payperiod || p.payPeriod || '';
+    }
 
     /* Get Employee or Payroll ID */
 
@@ -191,7 +140,7 @@ function periodOf(p) {
             ).toLocaleDateString('en-US', {
                 month: 'long'
             })
-            : (per || 'This month');
+            : (per || '—');
     }
 
     /* Calculate Net Salary */
